@@ -30,10 +30,10 @@
       job=new Promise(resolve=>{
         function run(n){
           const script=document.createElement('script');
-          script.src='stream/projects-48fd2a6311.js'+(n?'?retry='+n:'');
+          script.src='stream/projects-7240e91102.js'+(n?'?retry='+n:'');
           script.async=true;
           script.fetchPriority=location.hash.startsWith('#/work/')?'high':'low';
-          script.integrity='sha384-cdViuc9tu5r766NNrXiIlLFFPd8NzYZXzNb5IWoslsDNvw7myjnmqFGZLSgJpEsk';
+          script.integrity='sha384-/79O0btYRY7HdPBO0LcqI6CB1rnURIlxsZXIEPEE997q604+u5yEVlrAffY+H28b';
           script.onload=()=>window.ModelRoom?resolve(true):script.onerror();
           script.onerror=()=>{
             script.remove();
@@ -3513,8 +3513,8 @@ x-ne{font-variant-emoji:text}
           id: "work-9", index: "02", title: "华裳", subtitle: "Huashang · Chinese Dress in Motion",
           category:"cinema", categoryLabel:"数字影像", year:"2026", huashang:true,
           accent:"#e3bd86", image:"huashang/landscape.svg",
-          summary:"从商周礼服的宽袖到明代飞鱼服的金线，七组衣装在舞者转身时散作光点，又聚成下一身衣裳。",
-          tags:["TouchDesigner","AIGC","粒子影像","团队创作"]
+          summary:"为 YouTube 创作的数字影像短片。粒子勾勒出商周、汉、唐、宋、明五个时期的服饰，从宽袖的起落到金线的明暗，呈现中国传统服饰的变化。",
+          tags:["TouchDesigner","AIGC","粒子影像","YouTube"]
         },
         {
           id: "work-5",
