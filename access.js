@@ -1,7 +1,7 @@
 // Limited to this static portfolio. Never serve a cached fragment for a media request.
 const VERSION='wpy-entry-1';
 const ROOT=new URL('./',self.location.href).href;
-const eligible=/^(?:stream\/projects-[a-f0-9]+\.js|(?:edition26|revision)\/[AC]\d+-sm\.jpg|human-imprint\/viewer\/(?:model-viewer\.js|(?:clay|studio)\.txt)|studio\/shore\.jpg)$/;
+const eligible=/^(?:huashang\/[AC]-sm\.svg|stream\/projects-[a-f0-9]+\.js|(?:edition26|revision)\/[AC]\d+-sm\.jpg|human-imprint\/viewer\/(?:model-viewer\.js|(?:clay|studio)\.txt)|studio\/shore\.jpg)$/;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   try{
     const cache=await caches.open(VERSION);

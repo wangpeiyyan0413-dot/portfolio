@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23101010'/%3E%3Cpath transform='translate(4 13)' fill='%23ffffff' d='M0 2h10l5 18L22 2h8l7 18 5-18h10l-10 30h-9l-7-16-7 16h-9z'/%3E%3C/svg%3E"/>
   <script>if(!location.hash||/^#\/home\/?$/.test(location.hash)){
     for(const n of ['01','09','03','15','10']){
-      const link=document.createElement('link');link.rel='preload';link.as='image';link.href='edition26/A'+n+'-sm.jpg';document.head.append(link)
+      const link=document.createElement('link');link.rel='preload';link.as='image';link.href=n==='09'?'huashang/A-sm.svg':'edition26/A'+n+'-sm.jpg';document.head.append(link)
     }
   }</script>
   <script>
@@ -30,10 +30,10 @@
       job=new Promise(resolve=>{
         function run(n){
           const script=document.createElement('script');
-          script.src='stream/projects-5d39472b9b.js'+(n?'?retry='+n:'');
+          script.src='stream/projects-48fd2a6311.js'+(n?'?retry='+n:'');
           script.async=true;
           script.fetchPriority=location.hash.startsWith('#/work/')?'high':'low';
-          script.integrity='sha384-HBj5kA/N9ALGoh3pd7qyLPf14Rc6b7+Dbhau8mlfj5tLn0SylEXTaj/uQbQZSuuJ';
+          script.integrity='sha384-cdViuc9tu5r766NNrXiIlLFFPd8NzYZXzNb5IWoslsDNvw7myjnmqFGZLSgJpEsk';
           script.onload=()=>window.ModelRoom?resolve(true):script.onerror();
           script.onerror=()=>{
             script.remove();
@@ -2930,7 +2930,7 @@ x-ne{font-variant-emoji:text}
  </section>
  <section id="project-list">
   <div class="noir-grid" aria-hidden="true"></div>
-  <div class="n-label nf"><b>[03]</b>　作品索引　/　08</div>
+  <div class="n-label nf"><b>[03]</b>　作品索引　/　09</div>
   <h2><span class="gel">Projects</span><span class="gel">&amp; Recognition</span></h2>
   <div class="n-list">
     <div class="n-columns n-label nf"><span>No.</span><span>作品</span><span>类别</span><span>系列 / 荣誉</span><span>年份</span></div>
@@ -2976,7 +2976,8 @@ x-ne{font-variant-emoji:text}
           本科与硕士就读于韩国汉阳大学，研究影像与交互设计。我的创作跨越数字雕塑、动态影像和虚拟现实，目前关注粒子叙事与沉浸空间中的情绪体验。
         </p>
 
-        <!-- Key Stats Strip -->
+        <p class="text-sm leading-relaxed text-white">韩国设计文化学会会员</p>
+          <!-- Key Stats Strip -->
         <div class="grid grid-cols-3 gap-4 py-5 border-y border-white/10">
           <div>
             <div class="text-2xl sm:text-3xl font-bold tracking-tight">4.0</div>
@@ -3509,6 +3510,13 @@ x-ne{font-variant-emoji:text}
           story:"在异乡反复经过的地方，会怎样成为记忆里的家？"
         },
         {
+          id: "work-9", index: "02", title: "华裳", subtitle: "Huashang · Chinese Dress in Motion",
+          category:"cinema", categoryLabel:"数字影像", year:"2026", huashang:true,
+          accent:"#e3bd86", image:"huashang/landscape.svg",
+          summary:"从商周礼服的宽袖到明代飞鱼服的金线，七组衣装在舞者转身时散作光点，又聚成下一身衣裳。",
+          tags:["TouchDesigner","AIGC","粒子影像","团队创作"]
+        },
+        {
           id: "work-5",
           index: "05",
           title: "东方神话角色与人像 3D 雕刻",
@@ -3923,7 +3931,7 @@ x-ne{font-variant-emoji:text}
       cardsWrap.innerHTML = filtered.map((w) => `
         <article id="${w.id}" data-work-id="${w.id}" class="work-card group cursor-pointer">
           <div class="work-gallery-frame rounded-sm" role="link" tabindex="0" aria-label="查看${w.title}">
-            ${w.category !== 'model3d' ? '<div class="work-img-viewport work-landscape"><img loading="lazy" decoding="async" alt="'+w.title+'" src="'+({'work-1':'edition26/threshold.png','work-2':'edition26/imprint.png','work-3':'edition26/terracotta.png','work-4':'revision/B04.jpg'})[w.id]+'">'+(w.id==='work-4'?'<span class="door-inks"></span>':'')+'</div>' : w.editorialPlate ? (() => {
+            ${w.category !== 'model3d' ? '<div class="work-img-viewport work-landscape"><img loading="lazy" decoding="async" alt="'+w.title+'" src="'+({'work-1':'edition26/threshold.png','work-2':'edition26/imprint.png','work-3':'edition26/terracotta.png','work-4':'revision/B04.jpg','work-9':'huashang/landscape.svg'})[w.id]+'">'+(w.id==='work-4'?'<span class="door-inks"></span>':'')+'</div>' : w.editorialPlate ? (() => {
               const ep = w.editorialPlate;
               if (ep.layout === "triptych") {
                 return `
@@ -4538,6 +4546,13 @@ return {home(){},leave(){},setup(){document.addEventListener("click",clickSound,
       modal.classList.toggle("threshold-open", Boolean(w.threshold));
       modal.classList.toggle("terracotta-open", Boolean(w.terracotta));
       modal.classList.toggle("jian-open", Boolean(w.jian));
+      modal.classList.toggle("huashang-open",Boolean(w.huashang));
+      if(w.huashang){
+        renderHuashang(body);
+        showWorkPage();
+        document.getElementById("hs-title").focus({preventScroll:true});
+        return;
+      }
       if(w.jian){
         renderJian(body);
         showWorkPage();
@@ -4785,6 +4800,7 @@ return {home(){},leave(){},setup(){document.addEventListener("click",clickSound,
           <div>
             <h3 class="text-2xl font-bold">${SITE_CONFIG.profile.name}</h3>
             <p class="text-xs text-white mt-1">${SITE_CONFIG.profile.focus}</p>
+            <p class="text-xs text-white mt-1">韩国设计文化学会会员</p>
           </div>
           <span class="text-xs font-mono-tech text-white">${SITE_CONFIG.profile.location} · ${SITE_CONFIG.profile.email} · ${SITE_CONFIG.profile.phone}</span>
         </div>
@@ -4846,7 +4862,7 @@ function initHero3D(){
 const page=document.documentElement,body=document.body,header=q('#site-header'),gate=q('#arrival'),reel=q('#reel')
 const tau=2*Math.PI,pi=Math.PI,clamp=(f,min=0,max=1)=>Math.max(min,Math.min(max,f)),mix=(a,b,t)=>a+(b-a)*t,damp=(a,b,s,dt)=>mix(a,b,1-Math.exp(-dt*s)),ease=(v,a,b)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 const small=()=>innerWidth<=820,home=()=>state.currentPage==='home'&&!body.classList.contains('showing-work-page'),num=i=>String(i).padStart(2,'0')
-const poster=(n,alt=false,sm=false)=>(alt&&[1,2,4,7].includes(n)?'revision/':'edition26/')+(alt?'C':'A')+num(n)+(sm?'-sm':'')+'.jpg'
+const poster=(n,alt=false,sm=false,piece=false)=>n===9&&!piece?'huashang/'+(alt?'C':'A')+(sm?'-sm':'')+'.svg':(alt&&[1,2,4,7].includes(n)?'revision/':'edition26/')+(alt?'C':'A')+num(n)+(sm?'-sm':'')+'.jpg'
 const shine=create('span','reflection',header)
 const lens=q('#liquid-lens')
 let px=0,py=0,lensFrame=0,lensAngle=0;const finePointer=matchMedia('(any-pointer:fine)')
@@ -4872,13 +4888,13 @@ addEventListener('pointerdown',e=>e.pointerType==='mouse'?lens.classList.add('pr
 addEventListener('pointerup',()=>lens.classList.remove('pressed'),true)
 for(let a of document.querySelectorAll('.model-band .band-item')){
  const group=+a.getAttribute('href').split('-').at(-1),piece=+a.dataset.piece
- a.querySelector('img').src=poster([9,14,19,25][group-5]+piece,false,devicePixelRatio < 1.6||constrainedLink())
+ a.querySelector('img').src=poster([9,14,19,25][group-5]+piece,false,devicePixelRatio < 1.6||constrainedLink(),true)
 }
 const wait=page.classList.contains('lobby')&&home()
 let ready=!wait,playing=false
 const spool=q('.spool'),panel=q('.pullquote'),words=[...panel.querySelectorAll('span')],enter=q('.enter-show'),skip=q('#skip-reel')
 const g=q('.glints').getContext('2d')
-const prologue=[1,9,3,15,10,24,2,16,5,4,19,6,13,7,8,22,11,17,14,21,20,25,18,26,27,12,23,101,102,103,104,105,106,107,108,6,14,2,10,3]
+const prologue=[1,9,3,15,10,24,2,16,5,4,19,6,13,7,8,22,11,17,14,21,20,25,18,26,27,12,23,101,102,103,104,105,106,107,108,109,209,2,10,3]
 let tiles=[],w=0,h=0,unit=0,started=0,time=0,stamp=0,fid=0,rotation=0,phaseT=0,releaseAt=0
 function measureIntro(){
  w=innerWidth;h=innerHeight;unit=clamp(w*.16,135,285)
@@ -4903,7 +4919,7 @@ if(wait){
  tiles=prologue.map((code,i)=>{
   const a=create('div','sheet'+(i>=20?' extra':''),spool)
   const book=create('div','jacket',a),photo=create('img','subject',book)
-  photo.decoding='async';photo.fetchPriority=i<5?'high':'auto';photo.src=poster(code%100,code>100,true);photo.alt='';photo.draggable=false
+  photo.decoding='async';photo.fetchPriority=i<5?'high':'auto';photo.src=code===209?poster(9,false,true,true):poster(code%100,code>100,true);photo.alt='';photo.draggable=false
   const ribbon=i<8||i>=24&&i<32?create('i','spectrum',a):null
   return {a,book,photo,ribbon,cache:null,trace:[]}
  })
@@ -5188,15 +5204,15 @@ new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;if(!heroVisible)fi
 const globe=q('#planet'),stage=q('#orbit-works'),caption=q('#pin-caption')
 const data=[
  ['手势交互装置','Threshold · Between'],['实验影像','Human Imprint'],['移动应用设计','兵马俑色彩复原'],['虚拟现实','JIAN · Memory of Place'],
- ['数字雕塑','角色与肖像'],['硬表面建模','载具与科幻装备'],['材质与造型','写实与风格化'],['三维建模','符文古剑']
+ ['数字雕塑','角色与肖像'],['硬表面建模','载具与科幻装备'],['材质与造型','写实与风格化'],['三维建模','符文古剑'],['数字影像','Huashang · Chinese Dress in Motion']
 ]
 let orbitScroll=0,drag=null,spin=0,angle=.87,idle=.003,rest=0,hot=false,pinned=null,orbitVisible=false,orbitStart=0,orbitFrame=0,lastOrbit=0,canClick=true
-const order=[1,104,7,3,6,2,8,5,102,108,105,101,4,107,103,106]
+const order=[1,104,7,9,3,6,2,8,5,102,108,105,109,101,4,107,103,106]
 const cards=order.map((id,i)=>{
  const n=id%100,el=create('button','artwork',globe),img=create('img','',el),alt=id>100
  el.type='button';img.draggable=false;img.alt=find(n).title+' · '+(alt?'特别版':'主视觉');img.src=poster(n,alt,true)
  el.setAttribute('aria-pressed','false')
- const item={el,img,n,alt,y:1-(i+9)*2/39-.155,theta:(i+9)*pi*(3-Math.sqrt(5)),cool:0,face:0,pin:0,brightness:.1}
+ const item={el,img,n,alt,y:1-(i+8)*2/39-.155,theta:(i+9)*pi*(3-Math.sqrt(5)),cool:0,face:0,pin:0,brightness:.1}
  el.onclick=e=>{if(e.detail&&!canClick)return;pin(item===pinned?null:item)}
  return item
 })
@@ -5763,7 +5779,7 @@ observeLater()
           const reg=await navigator.serviceWorker.register('./access.js',{scope:'./'});
           if(!reg.active){
             const sw=await navigator.serviceWorker.ready;
-            const posters=Array.from(document.images).filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.getAttribute('src')).filter(src=>src&&src.endsWith('-sm.jpg'));
+            const posters=Array.from(document.images).filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.getAttribute('src')).filter(src=>src&&(src.endsWith('-sm.jpg')||src.endsWith('-sm.svg')));
             sw.active?.postMessage({posters})
           }
         }catch{}
