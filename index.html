@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#090909"/>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23101010'/%3E%3Cpath transform='translate(4 13)' fill='%23ffffff' d='M0 2h10l5 18L22 2h8l7 18 5-18h10l-10 30h-9l-7-16-7 16h-9z'/%3E%3C/svg%3E"/>
   <script>if(!location.hash||/^#\/home\/?$/.test(location.hash)){
-    for(const n of ['01','09','03','15','10']){
-      const link=document.createElement('link');link.rel='preload';link.as='image';link.href=n==='09'?'huashang/A-sm.svg':'edition26/A'+n+'-sm.jpg';document.head.append(link)
-    }
+    const link=document.createElement('link')
+    link.rel='preload';link.as='fetch';link.crossOrigin='anonymous'
+    link.href='studio/cast-01.bin';document.head.append(link)
   }</script>
   <script>
   (() => {
@@ -2592,7 +2592,7 @@ body.not-home #contact{padding-bottom:56px}
 @media(prefers-reduced-motion:reduce){#noir .noir-grid>div{transform:none}#arrival .enter-show{transition:none}}
 
 .lobby #noir,.lobby #jack-marquee,.lobby #jack-about,.lobby #contact{visibility:hidden}
-</style><script>if(!location.hash||/^#\/home\/?$/.test(location.hash))document.documentElement.classList.add("lobby");history.scrollRestoration="manual";</script><style>
+</style><script>history.scrollRestoration="manual";</script><style>
 html.lobby.blending #noir{visibility:visible}
 #work #work-cards-list .work-gallery-frame{
  aspect-ratio:16/9;background:#0b0b0b;position:relative;margin:0;padding:0;
@@ -2829,17 +2829,155 @@ x-ne{font-variant-emoji:text}
 @media (max-width:800px),(any-pointer:coarse){
  x-ne, .poster-line .arrow, #skip-reel span:has(x-ne), .enter-show i:has(x-ne){display:none!important}
 }
-</style></head>
+</style><style>
+/* The portrait and its cast, from Wang Peiyan's sculpture archive */
+[data-page=home]{
+ --coal:#090909;--bone:#f4f1e9;--copper:#ffa25f;--edge:clamp(22px,5.55vw,155px);
+ --book:"Times New Roman",Times,"Songti SC",serif;--rule:1px solid #f5eee332;
+ color:var(--bone);background:var(--coal)!important;font-family:Arial,var(--font-body);isolation:isolate
+}
+body:not(.not-home) #site-header#site-header{
+ height:clamp(62px,5.6vw,88px);border:0!important;box-shadow:none;
+ background:rgba(9,9,9,.76)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important
+}
+body:not(.not-home) #site-header#site-header.header-at-top{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body:not(.not-home) #site-header>div:first-child{width:100%;max-width:none;padding-inline:clamp(22px,5.55vw,155px)}
+body:not(.not-home) #site-header .reflection{display:none}
+body:not(.not-home) #site-header #header-contact-cta{color:#f3f1ec!important;background:none;border:1px solid #fff6;font-size:14px;letter-spacing:.04em;text-align:center;padding:10px 18px}
+body:not(.not-home) #site-header #header-contact-cta:hover{background:#f3f1ec!important;color:#090909!important}
+body:not(.not-home) #site-header .header-nav-link.active:after{bottom:calc(50% - 2px);left:-12px;width:5px;height:5px;border-radius:50%;background:#ffa25f}
+body:not(.not-home) #scroll-progress{background:#ffa25f}
+#cast{height:100vh;height:100svh;min-height:540px;position:relative;isolation:isolate;overflow:hidden;background:var(--coal);color:var(--bone);user-select:none}
+.cast-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#090909 0%,transparent 11%,transparent 88%,#090909 100%)}
+@media(any-pointer:fine){
+ body:not(.not-home):has(#cast canvas:hover) #liquid-lens{--d:43px}
+ body:not(.not-home):has(#cast canvas:hover) #liquid-lens:after{content:"‹  ›";color:#fff;display:grid;place-items:center;white-space:pre;font:19px Arial;rotate:0deg;text-shadow:0 1px 3px #111}
+}
+.cast-visual{position:absolute;opacity:var(--out,1);inset:0 0 0 28%;background:radial-gradient(ellipse 52% 54% at 66% 49%,#52290f37,transparent 91%);animation:expose 1s backwards}
+#cast canvas,.cast-proof{position:absolute;inset:0;display:block;width:100%;height:100%;outline-offset:-12px;touch-action:pan-y;cursor:grab}
+#cast canvas:active{cursor:grabbing}
+#cast [hidden]{display:none!important}
+.cast-proof img{width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(closest-side,#000 65%,transparent)}
+.cast-lockup{position:absolute;top:49.2%;left:var(--edge);transform:translateY(-50%);z-index:1;pointer-events:none}
+#artist-name{color:var(--bone);font:400 min(15.3vw,22.6svh)/.81 var(--book);letter-spacing:-.062em;margin:0 0 .34em -.044em;padding:0;overflow:visible}
+#artist-name span,#artist-name em{display:block;animation:cast-rise 1.2s cubic-bezier(.18,.78,.18,1) both}
+#artist-name em{font-weight:400;font-style:italic;letter-spacing:-.061em;padding-left:.22em;animation-delay:.1s}
+.cast-edition,.cast-role,.cast-rail,.cast-options,.cast-rail button,.cast-heading,.print-nav,.edition-switch{display:flex;align-items:center}
+.cast-edition{font:500 clamp(10px,.81vw,14px)/1.1 Arial,sans-serif;text-transform:uppercase;letter-spacing:.165em;gap:15px;margin:0 0 clamp(26px,4.4svh,74px);animation:expose .86s both}
+.cast-edition span{height:1px;width:clamp(25px,2.9vw,55px);background:#e6e2dc99}
+.cast-edition svg{width:clamp(20px,1.7vw,34px);color:var(--copper);animation:wind 26s linear infinite}
+.cast-role{gap:1.1em;font-size:clamp(14px,1.19vw,24px);line-height:1.45;letter-spacing:.11em;color:#dad7d1;animation:cast-rise 1.1s .24s var(--expo) both}
+.cast-role b{font-weight:500;letter-spacing:.25em;color:var(--bone)}
+.cast-role i{display:block;width:2.3em;height:1px;background:#eee9df88}
+.cast-rail{position:absolute;bottom:max(26px,5.8svh);left:var(--edge);right:var(--edge);justify-content:space-between;animation:expose 1s .32s both;pointer-events:none}
+.cast-rail button{pointer-events:auto;gap:.72em;letter-spacing:.08em;font-size:clamp(13px,.97vw,18px);font-weight:400;min-height:44px;transition:color .3s}
+#to-prints{gap:16px}
+#to-prints span,.print-nav button{display:grid;place-items:center;width:46px;height:46px;border-radius:100%;border:1px solid #eee9df70;transition:background .4s,color .4s,border-color .4s}
+#to-prints svg{animation:dip 3s ease-in-out infinite}
+#to-prints:hover span,.print-nav button:hover{background:var(--bone);border-color:var(--bone);color:var(--coal)}
+.cast-options{gap:clamp(18px,2.25vw,40px)}
+.cast-options svg{width:1.8em;height:1.8em}
+.cast-options button{color:#aaa6a2}
+.cast-options button:is(:hover,[aria-pressed=true]){color:var(--bone)}
+.cast-options button[aria-pressed=true] svg{color:var(--copper)}
+@keyframes dip{0%,51%,100%{translate:0 0}24%{translate:0 3px}}
+@keyframes expose{from{opacity:0}to{opacity:1}}
+@keyframes wind{to{rotate:360deg}}
+@keyframes cast-rise{from{opacity:0;transform:translateY(37px)}to{opacity:1;transform:translateY(0)}}
+/* The print rail keeps the selected edition centred and the neighbouring prints in reach. */
+#prints,#jack-marquee,#jack-about{--pad:var(--edge);background:var(--coal)!important;color:var(--bone);border-top:var(--rule);padding-block:clamp(52px,6.2vw,125px);position:relative}
+#prints{--card:min(30vw,44svh);--gap:clamp(14px,2.35vw,60px);scroll-margin-top:60px}
+.cast-heading,#jack-marquee .section-hd{justify-content:space-between;margin:0 var(--edge) clamp(30px,3.25vw,75px);width:auto;max-width:none;gap:18px}
+#prints h2,#jack-marquee .section-hd h2,#jack-about .paper-self h2{font:500 clamp(32px,3.7vw,82px)/1.16 var(--font-body)!important;letter-spacing:-.055em;color:var(--bone)!important;margin:0}
+#prints sup,#jack-marquee .section-hd sup{color:var(--copper);font:italic .42em var(--book);vertical-align:top;position:relative;top:.09em;letter-spacing:-.05em;margin-left:.4em}
+.cast-heading a,.edition-switch button{font:400 clamp(13px,1vw,18px)/1.6 var(--font-body);padding:10px 0;letter-spacing:.05em}
+.cast-heading a:hover{color:var(--copper)}
+.edition-switch{position:absolute;left:50%;transform:translateX(-50%);gap:25px}
+.edition-switch button{color:#aaa;position:relative}
+.edition-switch button:is([aria-pressed=true],:hover){color:var(--bone)}
+.edition-switch button[aria-pressed=true]:after{position:absolute;bottom:4px;left:0;right:0;content:"";height:1px;background:var(--copper)}
+.print-reel{display:flex;overflow:auto;scrollbar-width:none;gap:var(--gap);padding-inline:calc(50% - var(--card) / 2);scroll-snap-type:x mandatory;overscroll-behavior-x:contain;position:relative;outline-offset:4px}
+.print-reel::-webkit-scrollbar{display:none}
+.print-reel a{user-select:none;flex:none;width:var(--card);aspect-ratio:3/4;position:relative;display:block;scroll-snap-align:center;overflow:hidden;transform:scale(var(--mag,.83));opacity:var(--lit,.58);outline-offset:-3px;background:#171717}
+.print-reel a:first-child{--mag:1;--lit:1}
+.print-reel img{width:100%;height:100%;display:block;object-fit:cover;position:absolute;inset:0;transition:scale .55s var(--expo)}
+.print-reel a:hover img{scale:1.035}
+.print-reel a:hover{opacity:1}
+.print-nav{margin:clamp(18px,2.2vw,48px) auto 0;justify-content:center;gap:clamp(16px,2.2vw,50px)}
+.print-nav button{font:24px Arial;flex:none}
+.print-open{display:grid;justify-items:center;min-width:min(27ch,46vw);text-align:center}
+.print-open strong{font:500 clamp(17px,1.38vw,25px)/1.5 var(--font-body)}
+.print-open small{font:400 clamp(11px,.9vw,15px)/1.5 var(--font-body);letter-spacing:.06em;color:#b1ada7;margin-top:4px}
+#jack-marquee .section-hd{display:flex;align-items:center}
+#jack-marquee .band-item>div{aspect-ratio:1;background:#141414}
+#jack-marquee .band-item img{object-fit:contain;filter:none;transition:scale .65s var(--expo)}
+#jack-marquee .band-item:hover img{scale:1.075;transform:none}
+#jack-marquee .band-item>span{justify-content:space-between;margin-top:16px;font-size:clamp(13px,1.05vw,18px)}
+#jack-marquee .model-band{scrollbar-width:none;gap:2vw;padding-bottom:0}
+#jack-marquee .band-ruler{display:block;margin:35px var(--edge) 0;width:auto;background:#ffffff24;height:1px}
+#jack-marquee .band-ruler i{display:block;background:var(--bone);height:1px;transform-origin:left}
+#jack-about{display:grid;grid-template-columns:minmax(0, .98fr) minmax(0,1fr);gap:clamp(30px,3vw,72px) 7vw;align-items:start;padding-inline:var(--edge)}
+#jack-about .shore{grid-row:1/3;position:sticky;top:12vh;overflow:hidden;aspect-ratio:4/5;max-height:76svh;justify-self:start}
+#jack-about .shore img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .8s;scale:1.09;object-position:50% 57%}
+#jack-about .shore:hover img{filter:grayscale(0)}
+#jack-about .paper-self a{color:var(--bone)}
+#jack-about .paper-skills{grid-column:2}
+#jack-about .paper-skills summary{font-size:clamp(17px,1.45vw,30px)}
+body.not-home #return-start{display:none}
+body:not(.not-home) #contact{padding-bottom:52px;background:var(--coal,#090909)}
+body:not(.not-home) #contact h2{font:italic 400 clamp(70px,11vw,240px)/1 var(--book,"Times New Roman",serif);letter-spacing:-.065em}
+@media (max-width:850px){
+ #prints{--card:min(47vw,47svh)}
+ #jack-about{grid-template-columns:1fr;gap:36px}
+ #jack-about .shore{position:relative;top:auto;grid-row:auto;aspect-ratio:6/5;width:100%;max-height:54svh}
+ #jack-about .paper-skills{grid-column:auto}
+ #jack-marquee .band-item{flex-basis:40vw}
+}
+@media(max-aspect-ratio:1/1) and (max-width:1200px){
+ #cast{min-height:580px}
+ .cast-visual{inset:6% 0 16%}
+ .cast-lockup{top:auto;bottom:max(91px,14svh);transform:none}
+ #artist-name{font-size:min(23.4vw,11.1svh);line-height:.82;letter-spacing:-.065em;margin-bottom:.37em;text-shadow:0 2px 24px #0006}
+ #artist-name em{padding-left:.35em}
+ .cast-edition{font-size:10px;white-space:nowrap;gap:11px;margin:0 0 20px}
+ .cast-role{font-size:clamp(13px,2.3vw,18px)}
+ .cast-rail{background:linear-gradient(0deg,var(--coal),transparent)}
+ .cast-rail{bottom:max(24px,4svh)}
+}
+@media(max-width:700px){
+ body:not(.not-home) #site-header#site-header{height:60px}
+ #cast .cast-edition{position:static;font-size:10px;margin-bottom:19px;gap:10px}
+ #cast .cast-edition svg{width:16px}
+ .cast-rail button{font-size:12px;gap:6px}
+ #to-prints span{width:34px;height:34px}
+ #to-prints{gap:9px}#to-prints svg{width:17px}
+ .cast-options{gap:12px}.cast-options svg{width:19px;height:19px}
+ #prints{--card:min(62vw,44svh);--gap:6px}
+ .cast-heading{flex-wrap:wrap;row-gap:18px;margin-bottom:18px}
+ .edition-switch{position:static;transform:none;width:100%;order:3;justify-content:flex-start}
+ .print-nav button,#jack-marquee .band-controls button{width:39px;height:39px;font-size:21px}
+ .print-open{min-width:48vw}
+ #jack-marquee .band-item{flex-basis:64vw}#jack-marquee .model-band{gap:15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #cast{min-height:400px}.cast-lockup{top:51%}
+ #artist-name{font-size:19svh}.cast-edition{margin-bottom:15px}.cast-rail{bottom:8px}
+}
+@media(max-width:500px) and (max-height:690px) and (orientation:portrait){
+ .cast-lockup{bottom:85px}
+ #cast .cast-edition{margin-bottom:10px}
+ #artist-name{font-size:min(20vw,10.5svh);margin-bottom:.29em}
+}
+@media(max-width:370px){.cast-options{gap:6px}.cast-options button{gap:3px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){
+ #cast *,#prints *,#jack-about .shore img{animation:none!important;transition:none!important}
+}
+</style>
+</head>
 <body class="bg-[#0C0C0C] text-white selection:bg-[#BBCCD7] selection:text-[#0C0C0C]">
   <!-- Top scroll progress indicator -->
   <div id="scroll-progress"></div>
 
-  <!-- Pure Personal 3D Chibi Character Greeting Opening (~10s, Zero Extra Clutter) -->
-  
-
-  
-
-  <!-- Fixed Jack-Style Evenly Spaced Navbar (z-index: 70) -->
   <header id="site-header" class="px-6 md:px-10 py-5">
     <div class="w-full flex items-center justify-between gap-4">
       <a href="#/home" data-page-link="home" id="brand-link" class="text-sm md:text-lg lg:text-[1.35rem] font-bold uppercase tracking-wider text-white hover:opacity-70 transition-opacity duration-200">
@@ -2878,74 +3016,54 @@ x-ne{font-variant-emoji:text}
   </div>
 
   <!-- ===================================================================== -->
-  <!-- PAGE 01: HOME (创意毛毡黏土工作室首页：多层视差 + 互动表情 + 沉浸展陈) -->
-  <!-- ===================================================================== -->
+  <!-- Home -->
   <div class="page-view active-page page-entered relative z-[1]" data-page="home" data-page-theme="dark" style="overflow-x: clip;">
 
 
     
 
-<section id="arrival" hidden aria-label="开场海报">
- <div id="reel" class="opening">
-  <canvas class="glints" aria-hidden="true"></canvas>
-  <div class="spool" aria-hidden="true"></div>
-  <div class="overture" aria-hidden="true"><span>Still<br>images.</span><span>In<br>motion.</span></div>
-  <div class="pullquote" aria-hidden="true"><div><span>Motion</span><span>meets</span><span>form.</span></div></div>
-  <button type="button" class="enter-show" aria-label="点击开始，进入主页"><span>点击进入 <i><x-ne aria-hidden="true">↗︎</x-ne></i></span></button>
-  <button type="button" id="skip-reel" hidden>跳过 <span><x-ne aria-hidden="true">↗︎</x-ne></span></button>
- </div>
+<section id="cast" aria-labelledby="artist-name">
+  <div class="cast-visual">
+    <canvas tabindex="0" aria-label="我的三维头雕，拖动或用方向键旋转，双击或按 Home 键复位" aria-describedby="cast-type"></canvas>
+    <div class="cast-proof" hidden><img src="revision/media/95ff045005d723de.webp" alt="写实人像头雕" loading="lazy"></div>
+  </div>
+  <div class="cast-lockup">
+    <p class="cast-edition"><svg aria-hidden="true" viewBox="-14 -14 28 28" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M-13 0H13M0-13V13M-11.26-6.5L11.26 6.5M-6.5-11.26L6.5 11.26M-11.26 6.5L11.26-6.5M-6.5 11.26L6.5-11.26"/></svg>Portfolio <span></span> 2022 — 2026</p>
+    <h1 id="artist-name"><span>Wang</span> <em>Peiyan</em></h1>
+    <p class="cast-role"><b>王沛岩</b><i></i>数字影像与交互设计</p>
+  </div>
+  <div class="cast-rail">
+    <button type="button" id="to-prints"><span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></span>探索作品</button>
+    <div class="cast-options" id="cast-type" role="group" aria-label="头雕表现方式">
+      <button type="button" aria-pressed="true"><svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor"><defs><pattern id="specks" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15"/></pattern></defs><circle cx="14" cy="14" r="13" fill="url(#specks)"/></svg>粒子</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><circle cx="14" cy="14" r="11.5"/><ellipse cx="14" cy="14" rx="6" ry="11.5"/><path d="M3 14h22M5 7.5Q14 12 23 7.5M5 20.5Q14 16 23 20.5M14 3v22"/></svg>线框</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><defs><radialGradient id="sphere-tone" cx=".28" cy=".24" r=".81"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></radialGradient></defs><circle cx="14" cy="14" r="11.5" fill="url(#sphere-tone)" stroke="currentColor" stroke-width=".7"/></svg>实体</button>
+    </div>
+  </div>
 </section>
-<div id="noir">
- <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gel-defs"></defs></svg>
- <section id="orbit-works" aria-label="环绕作品">
-  <div class="yr nf">22—26</div>
-  <div class="globe-zone">
-    <h2 class="gel">Work</h2>
-    <div id="planet" aria-label="拖动旋转海报，点选查看"></div>
+<section id="prints" aria-labelledby="print-title">
+  <div class="cast-heading">
+    <h2 id="print-title">作品选集<sup>09</sup></h2>
+    <div class="edition-switch" role="group" aria-label="海报版本"><button type="button" aria-pressed="true">主视觉</button><button type="button" aria-pressed="false">特别版</button></div>
+    <a data-page-link="work" href="#/work">全部作品 <x-ne aria-hidden="true">↗︎</x-ne></a>
   </div>
-  <div class="spin-hint nf">拖动旋转<br>点击海报放大</div>
-  <a href="#/work" class="all-work nf" data-page-link="work">全部作品 <x-ne aria-hidden="true">↗︎</x-ne></a>
-  <div id="pin-caption" aria-live="polite" inert><i></i><strong></strong><span></span><a>查看作品 <x-ne aria-hidden="true">↗︎</x-ne></a></div>
- </section>
- <section class="identity" aria-labelledby="who">
-  <div class="films" aria-hidden="true">
-   <div class="turn"><img src="studio/shore.jpg" alt=""></div>
-   <div class="turn"><video muted playsinline loop preload="none" data-preview="human-imprint/screening.jpg" data-film="stream/human-imprint.mp4"></video></div>
-   <div class="turn"><video muted playsinline loop preload="none" data-preview="threshold/demo-joyful.webp" data-film="stream/threshold.mp4"></video></div>
-   <div class="turn"><video muted playsinline loop preload="none" data-preview="terracotta/pit.jpg" data-film="stream/terracotta.mp4"></video></div>
+  <div class="print-reel" role="region" tabindex="0" aria-label="左右滑动浏览海报，点击进入详情"></div>
+  <div class="print-nav">
+    <button type="button" aria-label="上一件作品" data-print="-1">←</button>
+    <a class="print-open" aria-live="polite"></a>
+    <button type="button" aria-label="下一件作品" data-print="1">→</button>
   </div>
-  <div class="inklayer" aria-hidden="true"></div>
-  <div class="credits">
-   <div class="needle"></div>
-   <div class="field-note nf">Hanyang University<br>Visual Design</div>
-   <div class="position-note nf">王沛岩<br>影像与交互设计</div>
-   <h1 id="who" class="gel">Wang Peiyan</h1>
-   <div class="practice">
-    <p class="nf">Digital Artist &amp;<br>Interaction Designer</p>
-    <div class="gel">Motion,</div><div class="gel">Form &amp;</div><div class="gel">Gesture.</div>
-   </div>
-   <button class="down-works nf" type="button">作品索引　↓</button>
-   <span class="brush-tip nf">移动光标显影</span>
-  </div>
- </section>
- <section id="project-list">
-  <div class="noir-grid" aria-hidden="true"></div>
-  <div class="n-label nf"><b>[03]</b>　作品索引　/　09</div>
-  <h2><span class="gel">Projects</span><span class="gel">&amp; Recognition</span></h2>
-  <div class="n-list">
-    <div class="n-columns n-label nf"><span>No.</span><span>作品</span><span>类别</span><span>系列 / 荣誉</span><span>年份</span></div>
-    <div id="project-rows"></div>
-  </div>
- </section>
-</div>
+</section>
+
 <section id="jack-marquee">
   <div class="section-hd">
-    <h2>模型展廊</h2>
+    <h2>模型展廊<sup>19</sup></h2>
     <div class="band-controls"><button type="button" data-band="-1" aria-label="上一组模型">←</button><button type="button" data-band="1" aria-label="下一组模型">→</button></div>
   </div>
   <div class="model-band" aria-label="模型展廊，可横向浏览" role="region" tabindex="0"></div>
 </section>
 <section id="jack-about">
+  <figure class="shore"><img src="studio/shore.jpg" alt="王沛岩在海边的剪影" loading="lazy" decoding="async"></figure>
   <div class="paper-self">
     <h2>关于我</h2>
     <p>我是王沛岩，在韩国汉阳大学学习影像设计，主修交互设计。我喜欢从一个具体的动作开始创作，比如写下一个“人”字，松开握紧的手，或是给一尊陶俑上色。</p>
@@ -3225,7 +3343,7 @@ x-ne{font-variant-emoji:text}
         </div>
         <div class="flex items-center gap-6">
           <button type="button" id="copy-email-btn" class="hover:text-white transition cursor-pointer">g.m.wang@163.com　⧉</button>
-          <span>© 2026 王沛岩 · Wang PeiYan</span>
+          <span>© 2026 王沛岩 · Wang PeiYan</span><button id="return-start" type="button">回到顶部 ↑</button>
         </div>
       </div>
     </div>
@@ -4837,15 +4955,7 @@ return {home(){},leave(){},setup(){document.addEventListener("click",clickSound,
       el.setAttribute("aria-hidden", "true");
     }
 
-    /* =========================================================================
-       THREE.JS INTERACTIVE 3D MONOCHROME SCULPTURE (piersolenski.com Hero)
-       ========================================================================= */
-    let heroMouse = { x: 0, y: 0, tx: 0, ty: 0 };
-
-    /* =========================================================================
-       JACK 3D CREATOR ENGINE: Magnet Portrait + Scroll Marquee + AnimatedText + Sticky Stack
-       ========================================================================= */
-function initHero3D(){
+function initPortraitHome(){
  const q=s=>document.querySelector(s), reduced=matchMedia('(prefers-reduced-motion:reduce)'), works=SITE_CONFIG.works;
  const create=(tag,cn,parent)=>{let n=document.createElement(tag);n.className=cn;parent.append(n);return n};
  const find=n=>works.find(w=>w.id==='work-'+n);
@@ -4859,9 +4969,9 @@ function initHero3D(){
      e.preventDefault();openWorkModal(works.indexOf(w),{piece});
    };
  }
-const page=document.documentElement,body=document.body,header=q('#site-header'),gate=q('#arrival'),reel=q('#reel')
-const tau=2*Math.PI,pi=Math.PI,clamp=(f,min=0,max=1)=>Math.max(min,Math.min(max,f)),mix=(a,b,t)=>a+(b-a)*t,damp=(a,b,s,dt)=>mix(a,b,1-Math.exp(-dt*s)),ease=(v,a,b)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
-const small=()=>innerWidth<=820,home=()=>state.currentPage==='home'&&!body.classList.contains('showing-work-page'),num=i=>String(i).padStart(2,'0')
+const page=document.documentElement,body=document.body,header=q('#site-header')
+const clamp=(f,min=0,max=1)=>Math.max(min,Math.min(max,f))
+const home=()=>state.currentPage==='home'&&!body.classList.contains('showing-work-page'),num=i=>String(i).padStart(2,'0')
 const poster=(n,alt=false,sm=false,piece=false)=>n===9&&!piece?'huashang/'+(alt?'C':'A')+(sm?'-sm':'')+'.svg':(alt&&[1,2,4,7].includes(n)?'revision/':'edition26/')+(alt?'C':'A')+num(n)+(sm?'-sm':'')+'.jpg'
 const shine=create('span','reflection',header)
 const lens=q('#liquid-lens')
@@ -4872,13 +4982,13 @@ addEventListener('pointermove',e=>{
  px=e.clientX;py=e.clientY
  const active=e.target.closest?.('a,button,summary,select,.work-card,[role="button"],[data-open-lb]')
  page.classList.add('has-lens')
- lens.classList.toggle('bigger',!!active&&!e.target.closest?.('#arrival'))
+ lens.classList.toggle('bigger',!!active)
  lensAngle=Math.atan2(dy,dx)
  if(!lensFrame)lensFrame=requestAnimationFrame(()=>{
   lensFrame=0
   lens.style.transform='translate3d('+px+'px,'+py+'px,0)'
   lens.style.setProperty('--angle',lensAngle+'rad')
-  if(ready&&q('#work-modal').hidden)shine.style.setProperty('--shine',px+'px')
+  if(q('#work-modal').hidden)shine.style.setProperty('--shine',px+'px')
  })
 },{passive:true})
 const dropLens=()=>{page.classList.remove('has-lens');lens.classList.remove('pressed')}
@@ -4888,592 +4998,454 @@ addEventListener('pointerdown',e=>e.pointerType==='mouse'?lens.classList.add('pr
 addEventListener('pointerup',()=>lens.classList.remove('pressed'),true)
 for(let a of document.querySelectorAll('.model-band .band-item')){
  const group=+a.getAttribute('href').split('-').at(-1),piece=+a.dataset.piece
- a.querySelector('img').src=poster([9,14,19,25][group-5]+piece,false,devicePixelRatio < 1.6||constrainedLink(),true)
+ a.querySelector('img').src=find(group).galleryImages[piece].src
 }
-const wait=page.classList.contains('lobby')&&home()
-let ready=!wait,playing=false
-const spool=q('.spool'),panel=q('.pullquote'),words=[...panel.querySelectorAll('span')],enter=q('.enter-show'),skip=q('#skip-reel')
-const g=q('.glints').getContext('2d')
-const prologue=[1,9,3,15,10,24,2,16,5,4,19,6,13,7,8,22,11,17,14,21,20,25,18,26,27,12,23,101,102,103,104,105,106,107,108,109,209,2,10,3]
-let tiles=[],w=0,h=0,unit=0,started=0,time=0,stamp=0,fid=0,rotation=0,phaseT=0,releaseAt=0
-function measureIntro(){
- w=innerWidth;h=innerHeight;unit=clamp(w*.16,135,285)
- let d=Math.min(1,824/w,650/h)
- g.canvas.width=Math.round(d*w);g.canvas.height=Math.round(d*h);g.setTransform(d,0,0,d,d*w/2,d*h/2)
- for(const {a} of tiles)a.style.width=unit+'px'
+// The artist's head study. Delta-coded vertices, octahedral normals and baked occlusion.
+function unpack(bytes){
+ let cursor=0
+ function take(){
+  let u=0,s=0,b
+  do{if(cursor>=bytes.length||s>=28)throw Error('portrait');b=bytes[cursor++];u|=(b&127)<<s;s+=7}while(b&128)
+  return (u>>>1)^-(u&1)
+ }
+ const V=take(),I=take()
+ if(V!==8873||I!==52449)throw Error('portrait')
+ const vertices=new Float32Array(V*7),faces=new Uint16Array(I)
+ let px=0,py=0,pz=0
+ for(let j=0;j<vertices.length;j+=7){
+  px+=take();py+=take();pz+=take()
+  vertices[j]=px/4800;vertices[j+1]=-pz/4800;vertices[j+2]=py/4800
+  let x=bytes[cursor++]/127-1,y=bytes[cursor++]/127-1,z=1-Math.abs(x)-Math.abs(y)
+  if(z<0)[x,y]=[Math.sign(x||1)*(1-Math.abs(y)),Math.sign(y||1)*(1-Math.abs(x))]
+  const w=1/Math.hypot(x,y,z)
+  vertices[j+3]=x*w;vertices[j+4]=y*w;vertices[j+5]=z*w;vertices[j+6]=bytes[cursor++]/255
+ }
+ for(let j=0,n=0;j<I;j++) faces[j]=n+=take()
+ if(cursor!==bytes.length)throw Error('portrait')
+ return {vertices,faces}
 }
-function done(){
- if(ready)return
- ready=true;playing=false;gate.hidden=true;gate.inert=true;reel.classList.remove('opening');q('#noir').inert=false;q('#jack-marquee').inert=false;q('#jack-about').inert=false;q('#contact').inert=false
- cancelAnimationFrame(fid);page.classList.remove('lobby','launching');header.inert=false
- page.classList.add('arrived')
- spool.replaceChildren();g.canvas.width=1;tiles=[];introReveal()
+// Sample triangles by surface area. Every material shares the same pose.
+function seeds({vertices:v,faces:f},count){
+ const cumulative=new Float32Array(f.length/3)
+ let total=0,seed=37
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ for(let i=0;i<f.length;i+=3){
+  const a=f[i]*7,b=f[i+1]*7,c=f[i+2]*7,x=v[b]-v[a],y=v[b+1]-v[a+1],z=v[b+2]-v[a+2],
+        u=v[c]-v[a],w=v[c+1]-v[a+1],h=v[c+2]-v[a+2]
+  cumulative[i/3]=total+=Math.hypot(y*h-z*w,z*u-x*h,x*w-y*u)
+ }
+ const dots=new Float32Array(count*10)
+ for(let j=0;j<dots.length;j+=10){
+  let lo=0,hi=cumulative.length-1,t=rand()*total
+  while(lo<hi){const mid=(lo+hi)>>>1;if(cumulative[mid]<t)lo=mid+1;else hi=mid}
+  let a=f[lo*3]*7,b=f[lo*3+1]*7,c=f[lo*3+2]*7,u=rand(),w=rand()
+  if(u+w>1){u=1-u;w=1-w}
+  for(let k=0;k<7;k++)dots[j+k]=v[a+k]*(1-u-w)+v[b+k]*u+v[c+k]*w
+  dots[j+7]=rand();dots[j+8]=rand();dots[j+9]=rand()
+ }
+ return dots
 }
-function trigger(){
- if(playing||ready)return
- if(reduced.matches){done();return}
- page.classList.add('launching');playing=true;releaseAt=time;skip.hidden=false;enter.inert=true
-}
-if(wait){
- scrollTo(0,0);gate.hidden=false;header.inert=true;for(const sel of ["#noir","#jack-marquee","#jack-about","#contact"])q(sel).inert=true
- tiles=prologue.map((code,i)=>{
-  const a=create('div','sheet'+(i>=20?' extra':''),spool)
-  const book=create('div','jacket',a),photo=create('img','subject',book)
-  photo.decoding='async';photo.fetchPriority=i<5?'high':'auto';photo.src=code===209?poster(9,false,true,true):poster(code%100,code>100,true);photo.alt='';photo.draggable=false
-  const ribbon=i<8||i>=24&&i<32?create('i','spectrum',a):null
-  return {a,book,photo,ribbon,cache:null,trace:[]}
- })
- measureIntro()
- enter.onclick=trigger;skip.onclick=done
- window.addEventListener('resize',()=>{if(!ready){measureIntro();if(reduced.matches)intro(performance.now())}})
- window.addEventListener('keydown',e=>{if(!ready){if(e.key==='Escape'&&playing)done();if(!playing&&['Enter',' '].includes(e.key)){e.preventDefault();trigger()}}})
- document.addEventListener('visibilitychange',()=>{stamp=0})
- reduced.addEventListener('change',()=>{if(!ready)done()})
- fid=requestAnimationFrame(intro)
-}else{page.classList.remove('lobby');gate.hidden=true;reel.classList.remove('opening')}
-new MutationObserver(()=>{if(!ready&&!home())done()}).observe(body,{attributes:true,attributeFilter:['class']})
-function exposePaper(tile,t,x,y,width,height,angle,turn,strength){
-   if(!g||!tile.photo.naturalWidth)return;
-   const trail=tile.trace;
-   if(!tile.cache){
-     const bitmap=document.createElement('canvas');bitmap.width=75;bitmap.height=96;
-     const b=bitmap.getContext('2d');
-     b.fillStyle='#111';
-     b.fillRect(0,0,75,96);b.drawImage(tile.photo,0,0,75,96);
-     tile.cache=bitmap
+function gpuCast(gl,mesh,count){
+ const frag=`precision mediump float;
+ varying mediump vec4 ink;
+ uniform mediump float pass;
+ void main(){
+   vec4 c=ink;
+   if(pass>1.5){
+    vec2 r=gl_PointCoord*2.-1.;
+    c.a*=1.-smoothstep(.02,.99,dot(r,r));
    }
-   while(trail.length&&t-trail[0].t>.121)trail.shift();
-   if(trail.length&&strength>.01){
-     const count=trail.length;
-     for(let j=0;j<count;j+=Math.ceil(count/5)){
-       const old=trail[j],f=(t-old.t)/.121;
-       g.save();g.translate(old.x,old.y);g.rotate(old.angle);
-       g.globalAlpha=strength*.32*(1-f*f)*Math.min(1,Math.hypot(old.x-x,old.y-y)/width*2);
-       g.drawImage(tile.cache,-old.width/2,-old.height/2,old.width,old.height);g.restore()
-     }
+   gl_FragColor=c;
+ }`
+ const vert=`precision highp float;
+ attribute vec3 xyz,normal,seed;
+ attribute float ao;
+ uniform float t,pixels,density,burst;
+ uniform mediump float pass;
+ uniform mat3 pose;
+ uniform vec2 view,center;
+ uniform vec3 blend,pointer;
+ varying mediump vec4 ink;
+ void main(){
+   vec3 n=normalize(pose*normal);
+   vec3 p=pose*xyz;
+   float light=max(0.,dot(n,normalize(vec3(-.74,.65,.29))));
+   float rim=pow(1.-clamp(n.z,0.,1.),3.);
+   float reflected=max(0.,dot(n,normalize(vec3(.77,.14,-.37))));
+   float side=pow(reflected,2.5);
+   float lum=(.034+.87*pow(light,1.45)+.21*rim+.47*side)*ao*ao;
+   float strata=sin(11.*p.y+4.*p.z+sin(10.*p.x+1.1*t)+t*.49);
+   float wind=smoothstep(-.135,.51,p.x+.106*strata+.07*sin(20.*p.y-t*.5)+.12*p.y);
+   vec2 delta=p.xy-pointer.xy;
+   float force=(1.-smoothstep(0.,.155,length(delta)))*pointer.z;
+   float sweep=clamp(.95*wind+burst*1.2+force*.85,0.,1.);
+   vec3 ivory=vec3(1.,.919,.788), copper=vec3(1.,.44,.143);
+   vec3 tint=mix(ivory,copper,min(1.,wind+.2*(1.-light)));
+   if(pass<.5){
+    float sheen=pow(max(0.,dot(n,normalize(vec3(-.48,.41,.77)))),24.);
+    vec3 bronze=vec3(.96,.885,.79)*(.055+lum*.8+sheen*.38)+side*vec3(.49,.16,.044);
+    vec3 base=vec3(.035)+lum*tint*.32*(1.-sweep);
+    ink=vec4(mix(base,bronze,blend.z)+vec3(.05*lum)*blend.y,1.);
+    ink.rgb=mix(ink.rgb,vec3(.035),burst);
+    p.z-=.004;
+   }else if(pass<1.5){
+    ink=vec4(mix(ivory,copper,wind*.77),(.21+.76*lum)*blend.y*(1.-burst));
+   }else{
+    float q=fract(seed.z+t*(.033+.02*seed.x));
+    float mist=pow(seed.x,5.);
+    float fly=pow(seed.x,2.)*wind;
+    float fleck=step(.9725,seed.y);
+    float outflow=fly*.73+mist*.062+burst*(1.-seed.x*.72)+fleck*.35*q;
+    float a=seed.z*6.2831853;
+    vec3 jitter=vec3(cos(a),sin(a),seed.x-.5);
+    p+=jitter*(.002+.012*seed.x+.053*fly+.29*burst+.08*force)*seed.y;
+    p.xy+=normalize(delta+vec2(.0001))*(.09*force*seed.x);
+    float curve=sin(8.*p.y+3.*p.z-.49*t+sin(p.x*4.+t*.48))*.28;
+    p+=outflow*vec3(.78+.26*seed.y,curve+.165+.32*strata+.17*sin(a),.33*sin(a)+.16);
+    p.y+=.035*fly*sin(22.*p.x+11.*p.y-t);
+    p.z+=.004+.025*seed.y+.05*force;
+    float bright=pow(seed.y,3.)*.98+.24;
+    float drift=.28+.72*sin(q*3.14159);
+    float front=smoothstep(-.02,.24,n.z);
+    float alpha=(.054+1.23*lum)*bright*front*(1.-.68*wind);
+    alpha+=fly*drift*(.14+.85*bright)+fleck*drift*.32;
+    alpha*=1.-smoothstep(.38,.98,outflow);
+    vec3 pigment=mix(tint,vec3(1.,.96,.9),light*light*.57);
+    pigment=mix(pigment,copper,clamp(fly*3.+fleck,0.,1.));
+    ink=vec4(pigment,alpha*clamp(blend.x+burst*2.,0.,1.)*density);
+    gl_PointSize=max(1.,pixels*(1.42+1.05*seed.y+.5*fleck+.28*wind));
    }
-   if(!trail.length||t-trail.at(-1).t>.012)trail.push({t,x,y,angle,width:width*Math.max(.08,Math.abs(Math.cos(turn))),height})
- }
- 
-function intro(now){
- if(ready)return
- const dt=stamp?clamp((now-stamp)/1000,0,.065):0;stamp=now
- time+=dt;const t=playing?time-releaseAt:0
- if(t>=5.68){done();return}
- if(t>=4.42&&!page.classList.contains('blending')){
-   page.classList.add('blending')
-   revealOrbit(now)
-   orbitStart=now-2000
-   const center=globe.getBoundingClientRect()
-   cards.forEach((card,i)=>{
-      const tile=tiles[prologue.indexOf(order[i])]
-      tile.card=card
-      card.dx=w/2-center.left-center.width/2;card.dy=h/2-center.top-center.height/2
-      card.el.replaceChildren(tile.photo)
-      card.img=tile.photo
-      tile.a.hidden=true
-      tile.photo.alt=find(card.n).title+' · '+(card.alt?'特别版':'主视觉')
-   })
- }
- const join=ease(t,1.46,2.02),fold=ease(t,3.16,3.85),caption=ease(t,3.61,3.94)*(1-ease(t,4.62,5.28))
- const runout=.37*time+.11*Math.sin(time*1.6)+.34*ease(t,.16,1.81)
- const radial=Math.min(h,w*.93),radius=Math.min(w*.272,h*.34)*(1+.05*Math.sin(3*time+.7)+.24*fold),ringSpin=time*1.06+join*.98+.65*fold
- const grid=Math.max(w*.14,h*.234)
- panel.style.transform='translate3d('+(1-caption)*100+'%,0,0)'
- reel.style.setProperty('--lead',1-ease(t,1.35,1.72))
- skip.style.opacity=1-ease(t,4.74,5.32)
- words.forEach((word,i)=>{let k=ease(t,3.74+i*.11,4.16+i*.11);word.style.transform='translateY('+(1-k)*.63+'em)';word.style.opacity=k})
- g.clearRect(-w,-h,2*w,2*h);g.globalCompositeOperation='lighter'
- for(let i=0;i<40;i++){
-  const tile=tiles[i],{a,book,ribbon}=tile,wide=false,ratio=.75,phase=(i*11%17)/16,morph=ease(t,4.51+phase*.36,5.21+phase*.45)
-  let x,y,z,yaw,rx,rz,scale,alpha
-  const tier=Math.floor(i/8),slot=i%8; if(tier===3&&t<1.46){if(a.style.opacity!=='0')a.style.opacity='0';continue}
-       const r1=ease(t,1.46+phase*.308,1.763+phase*.287);
-       const rank=((i*17)%40)/39;
-       const r2=ease(t,3.21+rank*.368,3.595+rank*.28);
-       const heading=tau*slot/8-pi/2+[-.18,.29,-.072,.255,-.31][tier]+runout*(tier%2?.68:.48);
-       const wave=.5+.5*Math.sin(2.9*time-slot*2.212+.4);
-       const span=[.18+.125*wave,.476,.635,.349,.84][tier]+.045*Math.sin(i*8.331+time*1.42)+.028*t;
-       const radius0=span*radial;
-       x=Math.cos(heading)*radius0;y=Math.sin(heading)*radius0;
-       if(tier===2||tier===4)x*=Math.max(1,w/h*.725);
-       rz=heading+pi/2-(slot>=5?tau:0);
-       rx=(tier===0?(.17+1.29*(1-wave)):.29*Math.cos(i*3.1+time*1.7));
-       yaw=.15*Math.sin(i*.823+time*1.6);
-       scale=radial*(tier===1?.138:tier===2?.159:tier===3?.138:.151);
-       if(wide)scale*=1.17;
-       const strength=(tier===3?0:tier===4?.8:1);
-       alpha=mix(strength,1,r1);
-       // Each page turns about its short edge while revolving around the hub.
-       const slotAngle=tau*i/40+ringSpin;
-       const edge=Math.asin(.999998*Math.cos(slotAngle));
-       const fan=radius*(1+.035*Math.sin(4*slotAngle));
-       x=mix(x,fan*Math.sin(slotAngle),r1);
-       y=mix(y,fan*.293*Math.cos(slotAngle)+h*.036,r1);
-       z=mix(Math.sin(heading),Math.cos(slotAngle),r1);
-       scale=mix(scale,radius*(wide?.602:.486)*(1+.066*z),r1);
-       rz=(rz-Math.round((tau*slot/8-pi/2+[-.18,.29,-.072,.255,-.31][tier]+(.37*releaseAt+.11*Math.sin(releaseAt*1.6))*(tier%2?.68:.48)-(slot>=5?tau:0))/tau)*tau)*(1-r1);rx=mix(rx,-.20,r1);yaw=mix(yaw,edge,r1);
-       // The wall continues to glide diagonally while the caption is visible.
-       const col=i%6-2.5,row=Math.floor(i/6)-2.82;
-       const glide=(t-4.13)*.79+.32*Math.sin(2.2*(t-4.13));
-       const u=(col*1.06+glide),v=(row*1.37-.36*glide);
-       const cx=grid*(u*.87+v*.493)-w*.23*caption;
-       const cy=grid*(v*.87-u*.493)*.61;
-       x=mix(x,cx,r2);y=mix(y,cy,r2)-Math.sin(pi*r2)*h*.19;
-       scale=mix(scale,grid*.982,r2);
-       yaw*=1-r2;rx=mix(rx,.911,r2);rz=mix(rz,-.516,r2);
-       const quick=(1-r1)*.48+.62*Math.sin(r1*pi)+.49*Math.sin(r2*pi)+.51*Math.sin(morph*pi);
-       if(ribbon){
-          const smear=(1-r1)*(tier===0?.74+.22*(1-wave):.42);
-          ribbon.style.opacity=smear;
-          tile.book.style.setProperty('--smear',smear.toFixed(3));
-       }
-       if(tile.card){
-         const k=ease(t,4.42+phase*.13,5.47+.19*phase)
-         tile.card.flight={x:x+tile.card.dx,y:y+tile.card.dy,rx,rz,scale,k}
-         continue
-       }
-       if(i<24&&t<4.43)exposePaper(tile,time,x,y,scale,scale/ratio,rz,yaw,quick);
-       
-  x+=morph*(Math.sign(cx||1)*1.08*w);y-=h*(.33+.45*phase)*morph;scale*=1-morph*.58
-  if(alpha===0){if(a.style.opacity!=='0')a.style.opacity='0';continue}
-  let lean=ease(t,3.24,3.85)
-  a.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(1250px) rotateX('+rx*lean+'rad) rotateZ('+rz+'rad) rotateY('+yaw+'rad) rotateX('+rx*(1-lean)+'rad) scale('+(scale/unit).toFixed(4)+')'
-  a.style.opacity=alpha;a.style.zIndex=String(60+Math.round(z*45))
- }
- if(t>=4.42)rotate(now,true)
- if(!reduced.matches)fid=requestAnimationFrame(intro)
-}
-const hero=q('.identity'),ink=q('.inklayer'),turns=[...hero.querySelectorAll('.turn')]
-function fluid(canvas){
- const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false})
- if(!gl||!gl.getExtension('EXT_color_buffer_float'))throw Error('float buffers unavailable')
- const filter=gl.getExtension('OES_texture_float_linear')?gl.LINEAR:gl.NEAREST
- const shader=(type,src)=>{
-  const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);gl.compileShader(s)
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
-  return s
+   gl_Position=vec4(center+p.xy*view,-p.z,1.);
+ }`
+ function shader(type,code){
+  const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh)
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh))
+  return sh
  }
  const prog=gl.createProgram()
- gl.attachShader(prog,shader(gl.VERTEX_SHADER,'out vec2 uv;void main(){uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(uv*2.-1.,0.,1.);}'))
- gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`
- in vec2 uv;
- out vec4 color;
- uniform sampler2D field;
- uniform int mode;
- uniform float aspect,dt,sec;
- uniform vec2 delta,p0,p1,speed;
- float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
- float noise2d(vec2 p){vec2 i=floor(p),a=fract(p);a=a*a*(3.-2.*a);return mix(mix(hash(i),hash(i+vec2(1.,0.)),a.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),a.x),a.y);}
- float fbm(vec2 p){return .55*noise2d(p)+.30*noise2d(p*2.6)+.15*noise2d(p*6.3);}
- void main(){
-  vec3 f=texture(field,uv).rgb;
-  if(mode==0){
-   vec2 corr=vec2(aspect,1.);
-   int count=clamp(int(ceil(length((p1-p0)*corr)/(.4*sqrt(.004)))),1,100);
-   for(int j=1;j<=count;j++){
-    vec2 p=(uv-mix(p0,p1,float(j)/float(count)))*corr;
-    float g=3.5*exp(-dot(p,p)/.004);
-    f.r+=g;f.gb=mix(f.gb,speed,min(1.,g));
-   }
-   color=vec4(f,1.);
-  }else if(mode==1){
-   vec2 c=uv-f.gb*dt;
-   vec3 s=texture(field,c).rgb;
-   float t=sec*.3;
-   vec2 k=c+(vec2(fbm(uv*11.+t),fbm(uv*11.+37.2-t))-.5)*5.2*delta;
-   vec2 a=vec2(delta.x,0.),b=vec2(0.,delta.y);
-   vec3 avg=.25*(texture(field,k+a)+texture(field,k-a)+texture(field,k+b)+texture(field,k-b)).rgb;
-   vec3 next=mix(s,avg,vec3(.79,.395,.395));
-   float d=next.r/(1.+(1.5+2.1*(fbm(uv*15.+5.1+t*.6)-.5))*dt);
-   color=vec4(max(0.,d),next.gb/(1.+3.*dt),1.);
-  }else{
-   float fade=.18*(.35+1.3*fbm(vec2(uv.x*9.,sec*.25)));
-   color=vec4(vec3(11.,11.,12.)/255.,1.-smoothstep(.39,.40,f.r*smoothstep(0.,fade,uv.y)));
-  }
- }`))
- gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
+ gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag))
+ gl.linkProgram(prog)
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
- const u=Object.fromEntries('mode aspect dt sec delta p0 p1 speed'.split(' ').map(k=>[k,gl.getUniformLocation(prog,k)]))
- const buffers=[0,1].map(()=>({tex:gl.createTexture(),fb:gl.createFramebuffer()}))
- let cols,rows
- function size(){
-  let a=canvas.width/canvas.height
-  cols=Math.min(1440,Math.round(512*Math.max(a,1)));rows=Math.min(1440,Math.round(512*Math.max(1/a,1)))
-  for(const {tex,fb} of buffers){
-   gl.bindTexture(gl.TEXTURE_2D,tex)
-   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,filter)
-   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE)
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,cols,rows,0,gl.RGBA,gl.HALF_FLOAT,null)
-   gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
-   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0)
-   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('no render target')
-   gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)
-  }
-  gl.uniform2f(u.delta,1/cols,1/rows);gl.uniform1f(u.aspect,a)
+ const U={}
+ for(let id of ['pose','view','center','pointer','t','pass','pixels','density','burst','blend'])U[id]=gl.getUniformLocation(prog,id)
+ const attributes=['xyz','normal','ao','seed'].map(id=>gl.getAttribLocation(prog,id))
+ function buffer(arr,kind=gl.ARRAY_BUFFER){
+  const b=gl.createBuffer();gl.bindBuffer(kind,b);gl.bufferData(kind,arr,gl.STATIC_DRAW);return b
  }
- function draw(mode){
-  gl.bindTexture(gl.TEXTURE_2D,buffers[0].tex)
-  gl.bindFramebuffer(gl.FRAMEBUFFER,mode===2?null:buffers[1].fb)
-  gl.viewport(0,0,mode===2?canvas.width:cols,mode===2?canvas.height:rows)
-  gl.uniform1i(u.mode,mode);gl.drawArrays(gl.TRIANGLES,0,3)
-  if(mode!==2)buffers.reverse()
- }
- return {size,paint(t,dt,p){
-  if(p){
-   gl.uniform2f(u.p0,p.x0,p.y0);gl.uniform2f(u.p1,p.x,p.y)
-   gl.uniform2f(u.speed,p.dx,p.dy);draw(0)
+ const f=mesh.faces,lines=new Uint16Array(f.length*2)
+ for(let i=0;i<f.length;i+=3)lines.set([f[i],f[i+1],f[i+1],f[i+2],f[i+2],f[i]],2*i)
+ const points=buffer(seeds(mesh,count)),solid=buffer(mesh.vertices),tri=buffer(f,gl.ELEMENT_ARRAY_BUFFER),wire=buffer(lines,gl.ELEMENT_ARRAY_BUFFER)
+ function bind(b,d){
+  gl.bindBuffer(gl.ARRAY_BUFFER,b)
+  for(let i=0;i<4;i++){
+   const a=attributes[i]
+   if(i===3&&d===7){gl.disableVertexAttribArray(a);gl.vertexAttrib3f(a,0,0,0);continue}
+   gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i===2?1:3,gl.FLOAT,false,d*4,[0,12,24,28][i])
   }
-  gl.uniform1f(u.sec,t);gl.uniform1f(u.dt,dt);draw(1);draw(2)
- }}
+ }
+ gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+ return ({rot,dimension:s,cx,cy,modes,mouse,sec,scatter,ratio,budget})=>{
+  const {width:w,height:h}=gl.canvas
+  gl.viewport(0,0,w,h);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  gl.uniformMatrix3fv(U.pose,false,rot);gl.uniform3fv(U.blend,modes);gl.uniform3fv(U.pointer,mouse)
+  gl.uniform2f(U.view,2*s/w,2*s/h);gl.uniform2f(U.center,cx*2/w-1,1-cy*2/h)
+  gl.uniform1f(U.t,sec);gl.uniform1f(U.burst,scatter)
+  gl.disable(gl.BLEND);gl.uniform1f(U.pass,0)
+  bind(solid,7);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,tri)
+  gl.drawElements(gl.TRIANGLES,f.length,gl.UNSIGNED_SHORT,0)
+  gl.depthMask(false);gl.enable(gl.BLEND)
+  if(modes[1]>.003){
+   gl.uniform1f(U.pass,1);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,wire);gl.drawElements(gl.LINES,lines.length,gl.UNSIGNED_SHORT,0)
+  }
+  if(modes[0]>.003||scatter>.002){
+   const n=Math.floor(count*budget),size=Math.max(.66,s/Math.sqrt(n)*.61)
+   gl.uniform1f(U.pixels,size);gl.uniform1f(U.density,Math.min(2.1,2.65*s*s/(n*size*size)))
+   gl.uniform1f(U.pass,2);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE)
+   bind(points,10);gl.drawArrays(gl.POINTS,0,n)
+  }
+ }
 }
-function dryBrush(canvas){
- const ctx=canvas.getContext('2d');let dots=[]
- return {size(){dots=[]},paint(t,dt,p){
-  const W=canvas.width,H=canvas.height
-  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0b0b0c';ctx.fillRect(0,0,W,H)
-  ctx.globalCompositeOperation='destination-out'
-  if(p){
-   const count=Math.ceil(Math.hypot((p.x-p.x0)*W,(p.y-p.y0)*H)/18)||1
-   for(let i=1;i<=count;i++)dots.push({x:W*mix(p.x0,p.x,i/count),y:H*(1-mix(p.y0,p.y,i/count)),t})
+// A software renderer keeps the three views and drag controls available without WebGL.
+function cpuCast(canvas,{vertices:v,faces:f}){
+ const ctx=canvas.getContext('2d'),xy=new Float32Array(v.length),colors=new Array(256)
+ for(let i=0;i<256;i++)colors[i]='rgb('+i+','+Math.round(i*.91)+','+Math.round(i*.79)+')'
+ const order=Array.from({length:f.length/3},(_,i)=>i*3)
+ const dots=seeds({vertices:v,faces:f},48000)
+ return ({rot:r,dimension:s,cx,cy,modes,sec,scatter,mouse})=>{
+  const a=modes[0],b=modes[1]
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  ctx.globalAlpha=1-scatter*.9
+  for(let i=0;i<v.length;i+=7){
+   const x=v[i],y=v[i+1],z=v[i+2]
+   xy[i]=cx+s*(x*r[0]+y*r[3]+z*r[6]);xy[i+1]=cy-s*(x*r[1]+y*r[4]+z*r[7])
+   xy[i+2]=x*r[2]+y*r[5]+z*r[8]
+   const nx=v[i+3],ny=v[i+4],nz=v[i+5]
+   const u=nx*r[0]+ny*r[3]+nz*r[6],w=nx*r[1]+ny*r[4]+nz*r[7],h=nx*r[2]+ny*r[5]+nz*r[8]
+   xy[i+3]=Math.min(255,Math.floor(14+v[i+6]*v[i+6]*(215*Math.pow(Math.max(0,-.74*u+.63*w+.22*h),1.4)+32*(1-Math.abs(h))+65*Math.max(0,u))))
+   xy[i+4]=h
   }
-  dots=dots.filter(d=>t-d.t<1.65).slice(-220)
-  for(const d of dots){
-   let age=t-d.t,r=H*.118*Math.sqrt(1-age/1.65)*clamp((H-d.y)/(H*.16))
-   ctx.beginPath()
-   for(let j=0;j<50;j++){
-    let a=tau*j/50,l=r*(1+.12*Math.sin(a*5+t*5+d.y/80)+.07*Math.sin(a*8-t*4+d.x/80)+.05*Math.sin(a*15+t*3))
-    ctx.lineTo(d.x+Math.cos(a)*l,d.y+Math.sin(a)*l-age*15)
+  order.sort((x,y)=>xy[7*f[x]+2]-xy[7*f[y]+2])
+  ctx.lineWidth=.82
+  for(let j of order){
+   const i=f[j]*7,k=f[j+1]*7,l=f[j+2]*7
+   if(xy[i+4]+xy[k+4]+xy[l+4]<0)continue
+   ctx.beginPath();ctx.moveTo(xy[i],xy[i+1]);ctx.lineTo(xy[k],xy[k+1]);ctx.lineTo(xy[l],xy[l+1]);ctx.closePath()
+   const value=(xy[i+3]+xy[k+3]+xy[l+3])/3
+   ctx.fillStyle=colors[Math.floor(8+(value-8)*(1-.8*a-.94*b))]
+   ctx.strokeStyle=b>.5?colors[Math.floor(40+.8*value)]:ctx.fillStyle;ctx.fill();ctx.stroke()
+  }
+  if(a>.01){
+   const size=Math.max(1,s/275)
+   for(let i=0;i<dots.length;i+=10){
+    let x=dots[i],y=dots[i+1],z=dots[i+2],u=x*r[0]+y*r[3]+z*r[6],w=x*r[1]+y*r[4]+z*r[7]
+    const nx=dots[i+3],ny=dots[i+4],nz=dots[i+5],h=nx*r[2]+ny*r[5]+nz*r[8]
+    if(h<0)continue
+    const light=Math.max(0,-.74*(nx*r[0]+ny*r[3]+nz*r[6])+.62*(nx*r[1]+ny*r[4]+nz*r[7])+.25*h)
+    const fly=(dots[i+7]**4)*(.016+Math.max(0,u*1.5+.16+.1*Math.sin(14*w+sec)))
+    const length=fly+dots[i+8]*scatter,dx=u-mouse[0],dy=w-mouse[1]
+    const push=Math.max(0,1-6*Math.sqrt(dx*dx+dy*dy))*mouse[2]*a
+    ctx.fillStyle=length>.05?'#ff9953':'#ffe4be'
+    ctx.globalAlpha=Math.min(1,(.1+light+.38*fly)*dots[i+6]*a*(1-scatter))
+    ctx.fillRect(cx+(u+dx*push+length*.71)*s,cy-(w+dy*push+length*(.3*Math.sin(u*7+w*6+sec)+dots[i+9]*.55-.12))*s,size,size)
    }
-   ctx.fill()
   }
- }}
+  ctx.globalAlpha=1
+ }
 }
-let brush,filmTick=0,heroVisible=false,stroke,lastMove,inkTime=0,lastFilm=0,activeUntil=0,acceptInk=0
-const films=turns.slice(1).map(n=>n.firstElementChild)
-  const originalPreview={'stream/human-imprint.mp4':'human-imprint/human-imprint.mp4','stream/threshold.mp4':'threshold/demonstration.mp4','stream/terracotta.mp4':'terracotta/film.mp4'}
-const inkEnabled=()=>!reduced.matches&&innerWidth>=992&&ready&&home()&&heroVisible&&!document.hidden
-function filmStop(){
- cancelAnimationFrame(filmTick);filmTick=0;lastMove=stroke=null;ink.style.visibility='hidden'
- films.forEach(v=>v.pause())
+function pose(yaw,pitch,roll){
+ const [a,b,c,d,e,f]=[Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch),Math.cos(roll),Math.sin(roll)]
+ return [a*e-b*d*f,a*f+b*d*e,-b*c,-c*f,c*e,d,b*e+a*d*f,b*f-a*d*e,a*c]
 }
-function orbitEase(k){
- let lo=0,hi=1
- for(let i=0;i<10;i++){let m=(lo+hi)/2;if(1.875*(1-m)*(1-m)*m+m*m*m<k)lo=m;else hi=m}
- return .15*lo*(1-lo)*(1-lo)+lo*lo*(3-2*lo)
-}
-function filmFrame(now){
- if(!inkEnabled()||now>activeUntil){filmStop();return}
- const dt=clamp((now-lastFilm)*.001,.001,.033);lastFilm=now;inkTime+=dt
- const sec=now*.001-acceptInk*.001,step=Math.floor(sec/2.725)
- turns.forEach((card,i)=>{
-  let f=orbitEase(clamp((sec-step*2.725-.075*((i-step%4+4)%4))/2.5))
-  let a=(i-step-f)*tau/4,k=((1+Math.cos(a))/2)**1.3
-  card.style.transform='translateX('+Math.sin(a)*100+'%) scale('+mix(.2,1,k)+')'
-  card.style.filter='blur('+innerWidth*.012*(1-k)+'px) brightness('+( .3+.7*k)+')'
-  card.style.zIndex=Math.round(k*1000)
+function mountCast(mesh){
+ let canvas=q('#cast canvas'),gl,draw,visible=false,raf=0,dirty=true,start=0,last=0
+ let dimension=0,cx=0,cy=0,ratio=1,budget=1,slow=0,sec=0,mode=0,change=-4
+ const modes=[1,0,0],mouse=[-3,-3,0],stage=q('#cast'),buttons=[...q('.cast-options').children]
+ let dragging=null,yaw=0,pitch=0,Y=0,P=0,tx=0,ty=0,power=0,scroll=0,fx=0,fy=0
+ const low=matchMedia('(max-width:800px)').matches||navigator.hardwareConcurrency<=4
+ try{
+  gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power',preserveDrawingBuffer:false})
+  if(gl)draw=gpuCast(gl,mesh,low?105000:251000)
+ }catch(err){console.warn(err);if(gl){const copy=canvas.cloneNode();canvas.replaceWith(copy);canvas=copy;gl=null}}
+ if(!draw)draw=cpuCast(canvas,mesh)
+ function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const narrow=innerWidth<=innerHeight&&innerWidth<=1200
+  ratio=Math.min(devicePixelRatio,gl?2:1,Math.sqrt((gl?(low?1230000:2250000):980000)/w/h))
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+  if(narrow){
+   const gap=stage.querySelector('.cast-lockup').offsetTop-canvas.parentElement.offsetTop
+   const top=Math.max(22,68-canvas.parentElement.offsetTop)
+   dimension=ratio*Math.max(140,Math.min(w*.87,h*.61,gap-top-12))
+   cy=ratio*(top+gap)*.5
+   cx=canvas.width*.55
+  }else{
+   dimension=ratio*Math.min(w*.629,h*.72)
+   cx=canvas.width*.567;cy=canvas.height*.49
+  }
+  dirty=true;kick()
+ }
+ const contactLayer=q("#contact-modal")
+ function kick(){
+  if(draw&&!raf&&visible&&home()&&!document.hidden&&!body.classList.contains('menu-open')&&!contactLayer.classList.contains('open'))raf=requestAnimationFrame(frame)
+ }
+ function frame(now){
+  raf=0
+  if(!visible||!home()||!draw||document.hidden)return
+  const still=reduced.matches,dt=Math.min(.07,(now-last)/1000)
+  if(!start)start=now
+  const rush=dragging||dirty||Math.abs(Y-yaw)+Math.abs(P-pitch)>.005||sec-change<1
+  if(!gl&&!rush&&now-last<110){kick();return}
+  if(!rush&&dt>.032&&gl&&++slow>40){budget=Math.max(.57,budget*.82);slow=0}
+  last=now;dirty=false
+  if(!still)sec+=gl?dt:Math.min(.14,dt*1.7)
+  const k=still?1:1-Math.exp(-dt*(dragging?23:9))
+  yaw+=(Y-yaw)*k;pitch+=(P-pitch)*k
+  fx+=(tx-fx)*k;fy+=(ty-fy)*k;mouse[0]=fx;mouse[1]=fy;mouse[2]+=(power-mouse[2])*k
+  for(let i=0;i<3;i++)modes[i]+=((mode===i?1:0)-modes[i])*k
+  const angle=still?0:Math.sin(.36*sec)*.107+fx*.13*mouse[2]+scroll*.6
+  let rot=pose(-.96+yaw+angle,-.39+pitch+(still?0:Math.sin(.63*sec)*.045-fy*.12*mouse[2]),-.245)
+  const scatter=still?0:Math.min(1,.39*(Math.max(0,1-(now-start)/1220)**3)+Math.max(0,1-(sec-change)*2.4)*.13+scroll*scroll)
+  draw({dimension,rot,cx,cy,modes,mouse,sec,scatter,ratio,budget})
+  if(!still&&scroll<1)kick()
+ }
+ function reset(){Y=P=0;dirty=true;kick()}
+ canvas.addEventListener('dblclick',reset)
+ canvas.addEventListener('keydown',ev=>{
+   if(ev.key==='Home')reset()
+   else if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(ev.key)){
+    ev.preventDefault();Y+=ev.key==='ArrowLeft'?-.28:ev.key==='ArrowRight'?.28:0
+    P=clamp(P+(ev.key==='ArrowUp'?-.2:ev.key==='ArrowDown'?.2:0),-1,1.35);dirty=true;kick()
+   }
  })
- brush.paint(inkTime,dt,stroke);stroke=null;ink.style.visibility='visible'
- filmTick=requestAnimationFrame(filmFrame)
-}
-function mountInk(){
- let canvas=create('canvas','fluid',ink)
- const size=()=>{
-  const W=hero.clientWidth||1,H=hero.clientHeight||1,k=Math.min(1,Math.sqrt(1550000/(W*H)))
-  canvas.width=Math.round(W*k);canvas.height=Math.round(H*k);brush.size()
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  canvas.setPointerCapture(e.pointerId);dragging=[e.clientX,e.clientY,Y,P];power=0
  }
- function fallback(){canvas.remove();canvas=create('canvas','fluid',ink);brush=dryBrush(canvas);size()}
- try{brush=fluid(canvas);size();canvas.addEventListener('webglcontextlost',fallback,{once:true})}catch{fallback()}
- new ResizeObserver(()=>{if(hero.clientWidth&&canvas.width!==hero.clientWidth||hero.clientHeight&&canvas.height!==hero.clientHeight)size()}).observe(hero)
-}
-hero.addEventListener('pointermove',e=>{
- const now=performance.now()
- if(!inkEnabled()||now<acceptInk||e.pointerType==='touch')return
- if(!brush)mountInk()
- const box=hero.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=1-(e.clientY-box.top)/box.height
- const prev=lastMove||{x,y,now},d=Math.max(.004,(now-prev.now)/1000)
- stroke={x0:stroke?.x0??prev.x,y0:stroke?.y0??prev.y,x,y,dx:clamp((x-prev.x)/d,-4,4)*1.6,dy:clamp((y-prev.y)/d,-4,4)*1.6}
- lastMove={x,y,now};activeUntil=now+4500
- if(!filmTick){
-  films.forEach(v=>{if(!v.src){v.poster=v.dataset.preview;v.src=v.dataset.film;v.onerror=()=>{if(!v.src.includes('/stream/'))return;v.onerror=null;v.src=originalPreview[v.dataset.film];if(filmTick)v.play().catch(()=>{})}}v.muted=true;v.play().catch(()=>{})})
-  filmTick=requestAnimationFrame(filmFrame)
+ canvas.onpointermove=e=>{
+  if(dragging){
+   Y=dragging[2]+(e.clientX-dragging[0])*ratio/dimension*3.9
+   P=clamp(dragging[3]+(e.clientY-dragging[1])*ratio/dimension*2.7,-1.06,1.35)
+   dirty=true;kick()
+  }else if(!reduced.matches&&e.pointerType==='mouse'){
+   const box=canvas.getBoundingClientRect()
+   tx=((e.clientX-box.left)*ratio-cx)/dimension
+   ty=(cy-(e.clientY-box.top)*ratio)/dimension;power=1;kick()
+  }
  }
-},{passive:true})
-hero.addEventListener('pointerleave',()=>lastMove=null)
-new IntersectionObserver(([e])=>{heroVisible=e.isIntersecting;if(!heroVisible)filmStop()}).observe(hero)
-const globe=q('#planet'),stage=q('#orbit-works'),caption=q('#pin-caption')
-const data=[
- ['手势交互装置','Threshold · Between'],['实验影像','Human Imprint'],['移动应用设计','兵马俑色彩复原'],['虚拟现实','JIAN · Memory of Place'],
- ['数字雕塑','角色与肖像'],['硬表面建模','载具与科幻装备'],['材质与造型','写实与风格化'],['三维建模','符文古剑'],['数字影像','Huashang · Chinese Dress in Motion']
-]
-let orbitScroll=0,drag=null,spin=0,angle=.87,idle=.003,rest=0,hot=false,pinned=null,orbitVisible=false,orbitStart=0,orbitFrame=0,lastOrbit=0,canClick=true
-const order=[1,104,7,9,3,6,2,8,5,102,108,105,109,101,4,107,103,106]
-const cards=order.map((id,i)=>{
- const n=id%100,el=create('button','artwork',globe),img=create('img','',el),alt=id>100
- el.type='button';img.draggable=false;img.alt=find(n).title+' · '+(alt?'特别版':'主视觉');img.src=poster(n,alt,true)
- el.setAttribute('aria-pressed','false')
- const item={el,img,n,alt,y:1-(i+8)*2/39-.155,theta:(i+9)*pi*(3-Math.sqrt(5)),cool:0,face:0,pin:0,brightness:.1}
- el.onclick=e=>{if(e.detail&&!canClick)return;pin(item===pinned?null:item)}
- return item
-})
-function pin(card){
- if(pinned){pinned.img.src=poster(pinned.n,pinned.alt,true);pinned.cool=performance.now()+400;pinned.el.setAttribute('aria-pressed','false')}
- pinned=card;caption.inert=!card;stage.classList.toggle('selected',!!card)
- rest=performance.now()+1000
- if(card){
-  spin=idle=0;card.el.setAttribute('aria-pressed','true');card.img.src=poster(card.n,card.alt)
-  caption.querySelector('strong').textContent=find(card.n).title
-  caption.querySelector('span').textContent=data[card.n-1][0]+' · '+(card.alt?'特别版':'主视觉')
-  linkTo(caption.querySelector('a'),card.n)
- }
-}
-globe.addEventListener('pointerenter',e=>{hot=e.pointerType==='mouse'})
-globe.addEventListener('pointerleave',()=>{hot=false;rest=performance.now()+1000})
-globe.addEventListener('pointerdown',e=>{
- if(e.button!==0)return
- canClick=true
- drag={x:e.clientX,x0:e.clientX,id:e.pointerId}
-})
-globe.addEventListener('pointermove',e=>{
- if(!drag||e.pointerId!==drag.id)return
- if(canClick&&Math.abs(e.clientX-drag.x0)>3){
-  canClick=false;globe.setPointerCapture(drag.id);pin(null)
- }
- if(!canClick)spin=clamp(spin+(e.clientX-drag.x)*.013,-.11,.11)
- drag.x=e.clientX
-})
-function releaseDrag(e){if(drag&&e.pointerId===drag.id){drag=null;rest=performance.now()+1000}}
-window.addEventListener('pointerup',releaseDrag);window.addEventListener('pointercancel',releaseDrag)
-stage.addEventListener('click',e=>{if(!e.target.closest('.artwork,#pin-caption'))pin(null)})
-for(let type of ['wheel','scroll','touchmove','hashchange'])addEventListener(type,()=>{if(pinned)pin(null)},{passive:true})
-addEventListener('keydown',e=>{if(pinned&&e.key==='Escape')pin(null)})
-let orbitHeight=0
-new ResizeObserver(([e])=>{orbitHeight=e.target.offsetHeight}).observe(stage)
-function rotate(now,flying=false){
- if(!flying){
-  if(!orbitVisible||!ready)return
-  orbitFrame=requestAnimationFrame(rotate)
+ canvas.onpointerleave=()=>power=0
+ canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=()=>{dragging=null;power=0}
+ buttons.forEach((btn,i)=>btn.onclick=()=>{
+  if(mode===i){reset();return}
+  mode=i;change=sec;dirty=true
+  buttons.forEach((node,j)=>node.setAttribute('aria-pressed',String(i===j)));kick()
+ })
+ function viewport(){
   if(!home())return
+  scroll=reduced.matches?0:clamp(scrollY/(innerHeight*.89))
+  if(!reduced.matches&&scroll<1)kick()
  }
- const dt=clamp((now-lastOrbit)/1000,0,.05),sec=now/1000,still=reduced.matches;lastOrbit=now
- idle=damp(idle,!hot&&!drag&&!pinned&&!still&&now>rest?.003:0,drag||hot?14:1.83,dt)
- if(!pinned)angle+=(spin+idle)*dt*60
- spin*=Math.pow(drag?.9:.94,dt*60);if(still&&!drag)spin=0
- const W=innerWidth,H=orbitHeight||stage.offsetHeight,R=Math.min(W*(small()?.417:.281),H*.595)
- const cam=R*2.74,base=R*(small()?.285:.201),large=Math.min(W*.6,H*.403,base*4.8)
- const active=!flying&&!drag&&!pinned?globe.querySelector('.artwork:hover'):null
- cards.forEach((c,i)=>{
-  const focus=c===pinned
-  const y=c.y,k=Math.sqrt(1-y*y),a=c.theta+angle,x=k*Math.sin(a),z=k*Math.cos(a)
-  const growth=still?1:1-Math.pow(1-clamp(((now-orbitStart)/1000-((i*7)%16)*.015)/1.4),4)
-  const r=R*(1+(still?0:.027*(Math.sin(tau*(sec*.1+y*1.5))+1)))
-  const p=cam/(cam-r*z),look=(z-r/cam)/Math.sqrt(1+(r/cam)**2-2*z*r/cam)
-  const facing=look>.04&&c.cool<now
-  c.pin=still?+focus:damp(c.pin,+focus,8.4,dt)
-  c.face=still?0:damp(c.face,+(active===c.el&&facing),6.32,dt)
-  c.brightness=damp(c.brightness,.1+.9*clamp(look/.25),6.32,dt)
-  const drift=still||pinned?0:orbitScroll;const distance=(1-c.pin)*growth*(1-.42*drift*drift),tilt=(1-c.face)*distance
-  const xo=x*r*p*distance,yo=(-y*r*p+drift*R*(z*.22-.09))*distance
-  const ry=Math.asin(clamp(Math.sin(a+Math.atan2(x*r,cam-z*r)),-1,1))*tilt
-  const rx=Math.asin(y)*tilt
-  const size=mix(base*p*(1+.17*c.face)*growth*(1-.42*drift*drift),large,c.pin)
-  let s=c.el.style
-  if(flying&&c.flight){
-   const f=c.flight,u=f.k,bend=Math.sin(u*pi)
-   const X=mix(f.x,xo,u)+bend*(yo*.18),Y=mix(f.y,yo,u)-bend*R*.12
-   s.transform='translate(-50%,-50%) translate3d('+X+'px,'+Y+'px,0) perspective('+(1250-300*u)+'px) rotateX('+f.rx*(1-u)+'rad) rotateZ('+f.rz*(1-u)+'rad) rotateY('+ry*u+'rad) rotateX('+rx*u+'rad) scale('+mix(f.scale,size,u)/450+')'
-   s.opacity=mix(1,c.brightness,u)
-   s.filter=look<0?'blur('+2.1*u+'px)':'none'
-   s.zIndex=110+Math.round(look*90)
-   return
-  }
-  s.transform='translate(-50%,-50%) translate3d('+xo.toFixed(1)+'px,'+yo.toFixed(1)+'px,0) perspective(950px) rotateY('+ry+'rad) rotateX('+rx+'rad) scale('+size/450+')'
-  s.opacity=mix((pinned?.36:1)*c.brightness,1,c.pin).toFixed(3)
-  s.zIndex=focus?999:c.pin>.015?500:110+Math.round(look*90)
-  s.filter=look<0&&c.pin<.01?'blur(2.1px)':'none'
-  s.pointerEvents=focus||facing?'auto':'none'
- })
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);raf=0;draw=null})
+ canvas.addEventListener('webglcontextrestored',()=>{draw=gpuCast(gl,mesh,low?105000:251000);resize()})
+ new ResizeObserver(resize).observe(canvas)
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){viewport();kick()}}).observe(stage)
+ addEventListener('scroll',viewport,{passive:true})
+ document.addEventListener('visibilitychange',kick)
+ const viewWatch=new MutationObserver(kick)
+ for(const el of [body,contactLayer])viewWatch.observe(el,{attributes:true,attributeFilter:['class']})
+ reduced.addEventListener('change',()=>{viewport();kick()})
+ resize()
 }
-new IntersectionObserver(([e])=>{
- if(e.intersectionRatio>=.2&&!orbitVisible){
-  orbitVisible=true;lastOrbit=performance.now();if(!page.classList.contains("blending"))orbitStart=lastOrbit;orbitFrame=requestAnimationFrame(rotate)
- }else if(e.intersectionRatio<.02&&orbitVisible){
-  orbitVisible=false;cancelAnimationFrame(orbitFrame);pin(null);drag=null
- }
-},{threshold:[0,.02,.2]}).observe(stage)
-const list=q('#project-rows'),grid=q('.noir-grid')
-for(let i=0;i<8;i++)create('div','',grid)
-const projectRows=works.map((w,i)=>{
- const n=Number(w.id.split('-')[1]),row=create('a','n-columns n-row',list)
- linkTo(row,n)
- ;[num(i+1),w.title,...data[n-1],w.year].forEach(v=>create('span','',row).textContent=v)
- create('i','arrow',row.lastElementChild).innerHTML=' <x-ne aria-hidden="true">↗︎</x-ne>'
- const floater=create('div','hover-print',row),inside=create('div','',floater),img=create('img','',inside)
- img.loading='lazy';img.alt='';img.src=poster(n,true,true)
- let x=0,y=0,tx=0,ty=0,raf=0
- function hoverPos(){
-  x=mix(x,tx,.165);y=mix(y,ty,.165)
-  floater.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'
-  raf=Math.abs(x-tx)+Math.abs(y-ty)>.2?requestAnimationFrame(hoverPos):0
- }
- function aim(e,start=false){
-  if(e.pointerType!=='mouse'||small())return
-  const rect=row.getBoundingClientRect(),r=Math.min(innerWidth*.092,innerHeight*.18)
-  tx=clamp(e.clientX-rect.left+r*.48,r,rect.width-r);ty=clamp(e.clientY,header.offsetHeight+1.35*r+42,innerHeight-1.35*r-8)-rect.top
-  if(start){x=tx;y=ty;row.classList.add('following');inside.animate([{clipPath:'inset(100% 0 0 0)',scale:'.82'},{clipPath:'inset(0)',scale:'1'}],{duration:reduced.matches?0:570,easing:'cubic-bezier(.25,1,.5,1)'})}
-  if(!raf)hoverPos()
- }
- row.onpointerenter=e=>aim(e,true);row.onpointermove=e=>aim(e)
- row.onpointerleave=()=>row.classList.remove('following')
- return row
+const reel=q('.print-reel'),label=q('.print-open'),editions=[...q('.edition-switch').children]
+let alt=false,current=2,lastWidth=0,unit=0,raf=0,grip=null,skipClick=false,goal=null
+const projects=[...works.slice(-2),...works.slice(0,-2)]
+const prints=projects.map(w=>{
+ const n=+w.id.slice(5),a=create('a','',reel),img=create('img','',a)
+ linkTo(a,n);img.loading='lazy';img.decoding='async';img.draggable=false;img.alt=w.title
+ img.src=poster(n,false,true);a.draggable=false
+ return a
 })
-let serial=0
-const once=new WeakSet()
-const gelQueue=new Map()
-function drawGel(t){
- for(const [el,v] of gelQueue){
-  const k=clamp((t-v.start)/1200),c=ease(k,.58,1)
-  v.blur.setAttribute('stdDeviation',(24*(1-k)**3).toFixed(1))
-  v.matrix.setAttribute('values','1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 '+mix(20,1,c)+' '+mix(-8,0,c))
-  if(k>=1||reduced.matches||!home()){
-   el.style.filter='';el.style.opacity='';v.filter.remove();gelQueue.delete(el)
+function describe(i){
+ const work=projects[i]
+ current=i;linkTo(label,+work.id.slice(5))
+ label.replaceChildren()
+ create('strong','',label).textContent=work.title
+ create('small','',label).textContent=work.categoryLabel+'　 /　'+work.year
+ prints.forEach((el,j)=>{if(i===j)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')})
+}
+function positionPrints(){
+ raf=0
+ if(!unit||!home()||lastWidth!==reel.clientWidth)return
+ const where=reel.scrollLeft/unit
+ const index=clamp(Math.round(where),0,prints.length-1)
+ if(index!==current)describe(index)
+ prints.forEach((el,i)=>{
+  const d=Math.min(2,Math.abs(i-where))
+  el.style.setProperty('--mag',1-.195*d+.025*d*d)
+  el.style.setProperty('--lit',1-.255*d)
+ })
+ if(goal!==null&&Math.abs(goal-where)<.015)goal=null
+}
+function fit(){
+ const width=prints[1].offsetLeft-prints[0].offsetLeft
+ if(!width)return
+ lastWidth=reel.clientWidth
+ unit=width;goal=null
+ reel.scrollTo({left:unit*current,behavior:'instant'})
+ positionPrints()
+}
+function locate(i){
+ goal=(i+prints.length)%prints.length
+ reel.scrollTo({left:unit*goal,behavior:reduced.matches?'instant':'smooth'})
+}
+describe(current)
+new ResizeObserver(fit).observe(reel)
+reel.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(positionPrints)},{passive:true})
+reel.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault();const i=((goal??current)+(e.key==='ArrowRight'?1:-1)+prints.length)%prints.length
+ locate(i);prints[i].focus({preventScroll:true})
+})
+reel.onpointerdown=e=>{
+ goal=null;skipClick=false
+ if(e.pointerType==='mouse'&&e.button===0)grip={x:e.clientX,at:reel.scrollLeft}
+}
+reel.onpointermove=e=>{
+ if(!grip||!(e.buttons&1))return
+ const d=grip.x-e.clientX
+ if(!skipClick&&Math.abs(d)>5){skipClick=true;reel.setPointerCapture(e.pointerId);reel.style.scrollSnapType='none'}
+ if(skipClick)reel.scrollLeft=grip.at+d
+}
+function settle(){
+ if(!grip)return
+ grip=null
+ if(skipClick){
+  const to=Math.round(reel.scrollLeft/unit)
+  reel.style.scrollSnapType='';locate(to)
+ }
+}
+reel.onpointerup=reel.onpointercancel=reel.onlostpointercapture=settle
+reel.addEventListener('click',e=>{if(skipClick&&e.detail){e.preventDefault();e.stopPropagation();skipClick=false}},true)
+reel.addEventListener('wheel',()=>goal=null,{passive:true})
+for(const btn of document.querySelectorAll('[data-print]'))btn.onclick=()=>locate((goal??current)+Number(btn.dataset.print))
+editions.forEach((b,k)=>b.onclick=()=>{
+ if(alt===!!k)return
+ alt=!!k;editions.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===k)))
+ prints.forEach((el,i)=>{
+  const img=el.firstElementChild
+  img.onload=()=>{
+   if(!reduced.matches&&Math.abs(current-i)<3)img.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:460,easing:'cubic-bezier(.2,.8,.3,1)'})
   }
- }
- if(gelQueue.size)requestAnimationFrame(drawGel)
+  img.src=poster(+projects[i].id.slice(5),alt,true)
+ })
+})
+q('#to-prints').onclick=()=>{
+ q('#prints').scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
+ reel.focus({preventScroll:true})
 }
-function gel(el,ms=0){
- if(reduced.matches||gelQueue.has(el))return
- const id='liquify'+(++serial),node=name=>document.createElementNS('http://www.w3.org/2000/svg',name)
- const filter=node('filter'),blur=node('feGaussianBlur'),matrix=node('feColorMatrix')
- filter.id=id;filter.setAttribute('x','-20%');filter.setAttribute('y','-65%');filter.setAttribute('width','140%');filter.setAttribute('height','230%')
- filter.setAttribute('color-interpolation-filters','sRGB');filter.append(blur,matrix);q('#gel-defs').append(filter)
- el.style.filter='url(#'+id+')'
- el.animate([{opacity:0},{opacity:1}],{fill:'backwards',duration:440,delay:ms})
- if(!gelQueue.size)requestAnimationFrame(drawGel)
- gelQueue.set(el,{filter,blur,matrix,start:performance.now()+ms})
-}
-function fade(el,delay=0,y=14){
- if(!el||reduced.matches)return
- el.animate([{opacity:0,filter:'blur(20px)',translate:'0 '+y+'px'},{opacity:1,filter:'blur(0)',translate:'0 0'}],{fill:'backwards',duration:1200,delay,easing:'cubic-bezier(.25,1,.5,1)'})
-}
-function revealOrbit(now){
- orbitStart=lastOrbit=now
- if(page.classList.contains('blending')){
-  giant.animate([{transform:'scale(.48)'},{transform:'scale(1)'}],{duration:1190,easing:'cubic-bezier(.22,.64,.18,1)'})
- }else gel(giant)
- stage.querySelectorAll('.nf').forEach((el,i)=>fade(el,460+i*75))
-}
-function introReveal(){
- if(home()&&!page.classList.contains('blending'))revealOrbit(performance.now())
- page.classList.remove('blending')
- if(orbitVisible){cancelAnimationFrame(orbitFrame);rotate(performance.now())}
- painting()
-}
-function revealIdentity(){
+q('#return-start').onclick=()=>window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+const portrait=q('.shore img'),artist=q('.cast-lockup'),scene=q('.cast-visual'),about=q('#jack-about')
+let paint=0
+function progress(){
+ paint=0
  if(!home())return
- acceptInk=performance.now()+600
- if(!reduced.matches){
-  q('.needle').animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:1200,easing:'cubic-bezier(.76,0,.24,1)'})
-  hero.querySelectorAll('.gel').forEach((el,i)=>gel(el,i*100))
-  hero.querySelectorAll('.nf').forEach((el,i)=>fade(el,350+i*95))
- }
- painting()
+ const H=innerHeight,y=reduced.matches?0:clamp(scrollY/H)
+ const box=about.getBoundingClientRect()
+ artist.style.translate='0 '+(y*H*.13)+'px'
+ artist.style.opacity=clamp(1.16-1.67*y)
+ scene.style.translate='0 '+(y*H*.27)+'px'
+ scene.style.setProperty('--out',clamp(1.12-1.43*y))
+ if(!reduced.matches&&box.top<H&&box.bottom>0)portrait.style.translate='0 '+(clamp(box.top/H,-1,1)*4)+'%'
 }
-const band=q('#jack-marquee'),about=q('#jack-about'),contact=q('#contact'),indexSection=q('#project-list')
-const reveals=new IntersectionObserver(entries=>{
- let rowIndex=0
+const onChange=()=>{if(!paint)paint=requestAnimationFrame(progress)}
+addEventListener('scroll',onChange,{passive:true})
+addEventListener('resize',onChange)
+const firstView=new IntersectionObserver(entries=>{
  for(const e of entries){
-  const el=e.target
-  if(!e.isIntersecting||!home()||!ready||once.has(el))continue
-  once.add(el);reveals.unobserve(el)
-  if(el===hero)revealIdentity()
-  else if(el.classList.contains('gel'))gel(el,el.previousElementSibling?.classList.contains('gel')?120:0)
-  else if(el===grid)grid.classList.add('draw')
-  else if(el.classList.contains('n-row'))fade(el,(rowIndex++)*90,32)
-  else if(el===band){
-   fade(q('.section-hd'),10,36)
-   if(!reduced.matches)band.querySelectorAll('.band-item').forEach((item,i)=>item.animate([{opacity:0,clipPath:'inset(100% 0 0 0)',translate:'0 52px'},{opacity:1,clipPath:'inset(0)',translate:'0 0'}],{duration:1100,delay:140+i*65,fill:'backwards',easing:'cubic-bezier(.25,1,.5,1)'}))
-  }else if(el===about)about.querySelectorAll('.paper-self>*,.paper-skills>*').forEach((n,i)=>fade(n,i*90,48))
-  else if(el===contact)fade(contact.querySelector('#open-contact-modal'),200,16)
-  else fade(el,95)
+  if(!e.isIntersecting||!home())continue
+  firstView.unobserve(e.target)
+  if(!reduced.matches)e.target.animate([{opacity:0,translate:'0 36px'},{opacity:1,translate:'0 0'}],{duration:820,easing:'cubic-bezier(.18,.76,.22,1)'})
  }
-},{rootMargin:'0px 0px -10% 0px'})
-function observeLater(){
- for(const el of [hero,grid,...projectRows,band,about,contact,...document.querySelectorAll('#project-list .gel,#project-list .nf')]){
-  if(!once.has(el))reveals.observe(el)
- }
-}
-const sig=q('.signature'),credit=q('.byline'),needle=q('.needle'),credits=q('.credits'),giant=q('.globe-zone h2'),folioHead=indexSection.querySelector('h2')
+},{rootMargin:'0px 0px -4% 0px'})
+for(const el of document.querySelectorAll('.cast-heading,.print-reel,#jack-marquee .section-hd,.model-band,.shore,.paper-self,.paper-skills'))firstView.observe(el)
 let requested=false
-function painting(){
- requested=false
- const live=ready&&home(),H=innerHeight
- page.classList.toggle('in-studio',live)
- const bottom=live&&scrollY>=page.scrollHeight-H-3&&scrollY>0
- page.classList.toggle('finale',bottom)
- credit.inert=!bottom
- if(!live||reduced.matches){contact.querySelector('h2').style.transform='';return}
- const delta=clamp(-hero.getBoundingClientRect().top/H,-1,1)
- const sceneTop=stage.getBoundingClientRect().top,indexTop=indexSection.getBoundingClientRect().top
- const bandTop=band.getBoundingClientRect().top,aboutTop=about.getBoundingClientRect().top
- const contactTop=contact.getBoundingClientRect().top,contactH=contact.offsetHeight
- credits.style.transform='translateY('+delta*H*.26+'px)';credits.style.opacity=1-ease(Math.abs(delta),.04,.85)
- q('.practice').style.transform='translateY('+-delta*H*.15+'px)'
- const u=clamp(sceneTop/H,-1,1)
- giant.style.transform='translateY('+(-u*H*.135)+'px) scale('+(1-.28*u*u)+')'
- giant.style.opacity=1-ease(Math.abs(u),.44,.91)
- orbitScroll=u
- const pos=clamp((indexTop/H-.14),-1,1)
- folioHead.firstElementChild.style.transform='translateX('+pos*-4+'vw)'
- folioHead.lastElementChild.style.transform='translateX('+pos*4+'vw)'
- const z=clamp((bandTop/H-.24),-1,1)
- band.querySelector('h2').style.transform='translateX('+(z*6)+'vw)'
- band.querySelectorAll('.band-item img').forEach((img,i)=>img.style.transform='translateY('+z*(i%2?-3.5:3.5)+'%) scale('+(1-Math.abs(z)*.071)+')')
- const ar=clamp(aboutTop/H-.2,-1,1)
- q('.paper-self').style.transform='translateY('+ar*5+'vh)'
- q('.paper-skills').style.transform='translateY('+-ar*3+'vh)'
- const end=clamp((H-contactTop)/Math.min(H,contactH))
- contact.querySelector('h2').style.transform='translateY('+(1-end)*32+'px) scale('+mix(.7,1,end)+')'
-}
-let wheelFrame=0,desired=0,previous=0,travel=0
-function stopWheel(){cancelAnimationFrame(wheelFrame);wheelFrame=0;travel++}
-function wheelStep(){
- const diff=desired-scrollY
- if(!home()||!ready||Math.abs(scrollY-previous)>4||body.style.overflow==='hidden'){stopWheel();return}
- window.scrollTo({top:Math.abs(diff)<6?desired:scrollY+.1*diff,behavior:'instant'})
- previous=scrollY;wheelFrame=Math.abs(diff)<6?0:requestAnimationFrame(wheelStep)
-}
-addEventListener('wheel',e=>{
- if(!ready||!home()||small()||e.defaultPrevented||reduced.matches||e.ctrlKey||e.shiftKey||e.metaKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest?.('[role="dialog"],.modal-open,.model-band,video,textarea')||getComputedStyle(body).overflowY==='hidden'||body.classList.contains('overflow-hidden'))return
- e.preventDefault();travel++
- if(!wheelFrame)desired=previous=scrollY
- desired=clamp(desired+e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1),0,page.scrollHeight-innerHeight)
- if(!wheelFrame)wheelFrame=requestAnimationFrame(wheelStep)
-},{passive:false})
-for(const name of ['pointerdown','touchstart','keydown','hashchange'])addEventListener(name,stopWheel,{passive:true})
-function goTop(y,duration){
- stopWheel()
- if(reduced.matches)return scrollTo({top:y,behavior:'instant'})
- const id=travel,from=scrollY,t=performance.now()
- function tick(now){
-  if(id!==travel||!home())return
-  const v=clamp((now-t)/duration)
-  window.scrollTo({behavior:'instant',top:mix(from,y,v<.5?8*v**4:1-8*(1-v)**4)})
-  if(v<1)requestAnimationFrame(tick)
+async function portraitStart(){
+ if(!home()||requested)return
+ requested=true
+ for(let tries=0;tries<2;tries++){
+  try{
+   const response=await fetch('studio/cast-01.bin'+(tries?'?retry=1':''),{priority:'high'})
+   if(!response.ok)throw Error('portrait')
+   const shape=unpack(new Uint8Array(await response.arrayBuffer()))
+   mountCast(shape);return
+  }catch(err){if(tries)console.warn(err)}
  }
- requestAnimationFrame(tick)
+ q('.cast-proof').hidden=false;q('.cast-options').hidden=true;q('#cast canvas').hidden=true
 }
-q('#return-start').onclick=()=>goTop(0,1600);q('.down-works').onclick=()=>goTop(indexSection.getBoundingClientRect().top+scrollY,1100)
-function schedule(){if(!requested){requested=true;requestAnimationFrame(painting)}}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule)
-new ResizeObserver(schedule).observe(body)
-let isHome=home()
-new MutationObserver(()=>{
- if(!isHome&&home()&&ready)introReveal()
- isHome=home();schedule()
-}).observe(body,{attributes:true,attributeFilter:['class']})
-if(ready)introReveal()
-observeLater()
+new MutationObserver(()=>{if(home()){portraitStart();onChange()}}).observe(body,{attributes:true,attributeFilter:['class']})
+portraitStart();onChange()
 }
 
     let workObserver = null;
@@ -5769,7 +5741,7 @@ observeLater()
       initEvents();
       PortfolioExperience.setup();
       syncWorkRoute(true);
-      initHero3D();
+      initPortraitHome();
       initParallaxAndScrollEngine();
 
     });
@@ -5786,5 +5758,5 @@ observeLater()
       },{once:true})
     }
   </script>
-<div id="liquid-lens" aria-hidden="true"></div><div class="signature" aria-hidden="true"><span>wang</span><span>peiyan</span></div><div class="byline"><span>© 王沛岩</span><button type="button" id="return-start">回到顶部 ↑</button></div></body>
+<div id="liquid-lens" aria-hidden="true"></div></body>
 </html>
